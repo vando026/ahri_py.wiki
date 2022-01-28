@@ -1,4 +1,5 @@
-# AHRI standard production datasets
+AHRI standard production datasets
+=================================
 
 For the `ahri` library to work, you will need to request five standard
 production datasets from the [AHRI Data
@@ -15,7 +16,8 @@ Centre](https://www.ahri.org/research/#research-department). For the
 
 -   RD01-03 ACDIS BoundedStructures.dta
 
-## Folder structure
+Folder structure
+----------------
 
 AHRI releases updates of the standard production .dta datasets annually,
 so it is important to agree on a common folder structure. A suggested
@@ -48,39 +50,64 @@ So folder 2020 holds the datasets from the 2020 release year. Please
 make sure you are putting the datasets in the proper release year
 folder. (Note that the dataset names can change from year to year.)
 
-## Install the library
+Install the library
+-------------------
 
 The `ahri` library is in development, and can be cloned from the GitHub
-repo: <https://github.com/vando026/ahri_py>. After cloning, set your
-working directory to the repo. Alternatively, make sure you clone the
-repo to a folder that is on Python’s system path. For example,
+repo:
+<a href="https://github.com/vando026/ahri_py" class="uri">https://github.com/vando026/ahri_py</a>.
+After cloning, set your working directory to the repo. Alternatively,
+make sure you clone the repo to a folder that is on Python’s system
+path. For example,
 
 ``` python
 import sys
 print(sys.path[0:3])
-['', '/home/alain/miniconda3/envs/py38/bin', '/home/alain/Seafile/Programs/Python/library']
 ```
+
+    ## ['', '/home/alain/miniconda3/envs/py38/bin', '/home/alain/Seafile/Programs/Python/library']
 
 shows the first three system paths on my machine.
 
-# Setting the file paths
+Setting the file paths
+======================
 
-The first thing to do is set the file paths to the AHRI datasets. We use
-the `SetFiles` class for this purpose, which is required. In this
-example, I point `GetFiles` to the 2020 release cycle.
+The first thing to do is set the file paths to the AHRI datasets using
+the `SetFiles` class, which is required. The `SetFiles` class has one
+argument, which is the root path to the release year of the AHRI data.
+On my system it is `'~/Seafile/AHRI_Data/2020'`.
 
-You can inspect the file paths by printing them out:
+``` python
+from ahri.args import *
+data2020 = SetFiles(root = '~/Seafile/AHRI_Data/2020')
+```
 
-## Changing to different release versions
+You can inspect the paths that read the `Stata.dta` files by printing
+them out:
+
+``` python
+data2020.show_read()
+```
+
+Changing to different release versions
+--------------------------------------
 
 Since the standard production .dta names should be consistent, the only
 parameter that needs to be changed is the folder path. Thus, to call in
-the .dta datasets from the 2019 release cycle, I would do:
+the .dta datasets from the 2019 release cycle, you can do:
 
-Each time you start a new `R` session, the `ahri` library will prompt
-you to do `getFiles`. It makes sense to have to manually do `getFiles`
-each time, since there is no way to guess which data folder you want for
-a given project.
+``` python
+data2019 = SetFiles(root = '~/Seafile/AHRI_Data/2019')
+```
 
-`setFiles` also has capabilities for changing the file names, but choose
+Each time you start a new Python session, the `ahri` library will prompt
+you to produce a `SetFiles` instance, since there is no way to guess
+which data folder you want for a given project.
+
+`SetFiles` also has capabilities for changing the file names, but choose
 to do this only if you know what you are doing.
+
+``` python
+data2020 = SetFiles(root = '~/Seafile/AHRI_Data/2020')
+data2020.hivfile = "RD003 HIV Surveillance.dta"
+```
