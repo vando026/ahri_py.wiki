@@ -63,9 +63,8 @@ path. For example,
 ``` python
 import sys
 print(sys.path[0:3])
+['', '/home/alain/miniconda3/envs/py38/bin', '/home/alain/Seafile/Programs/Python/library']
 ```
-
-    ## ['', '/home/alain/miniconda3/envs/py38/bin', '/home/alain/Seafile/Programs/Python/library']
 
 shows the first three system paths on my machine.
 
@@ -79,6 +78,7 @@ On my system it is `'~/Seafile/AHRI_Data/2020'`.
 
 ``` python
 from ahri.args import *
+Loading AHRI module
 data2020 = SetFiles(root = '~/Seafile/AHRI_Data/2020')
 ```
 
@@ -86,6 +86,10 @@ You can inspect the paths that read the `Stata.dta` files by printing
 them out:
 
 ``` python
+data2020.hiv_dta
+data2020.epi_dta
+data2020.epi_dta
+# Or
 data2020.show_read()
 ```
 
