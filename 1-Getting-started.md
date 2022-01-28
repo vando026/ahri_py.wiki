@@ -46,21 +46,28 @@ release year. For example, the path to my root folder is
 
 So folder 2020 holds the datasets from the 2020 release year. Please
 make sure you are putting the datasets in the proper release year
-folder.
+folder. (Note that the dataset names can change from year to year.)
 
 ## Install the library
 
-The `ahri` library is in development, and can be downloaded from GitHub:
-<https://github.com/vando026/ahri_py>. First install the `remotes`
-package and then run the following in the R console.
+The `ahri` library is in development, and can be cloned from the GitHub
+repo: <https://github.com/vando026/ahri_py>. After cloning, set your
+working directory to the repo. Alternatively, make sure you clone the
+repo to a folder that is on Python’s system path. For example,
+
+``` python
+import sys
+print(sys.path[0:3])
+['', '/home/alain/miniconda3/envs/py38/bin', '/home/alain/Seafile/Programs/Python/library']
+```
+
+shows the first three system paths on my machine.
 
 # Setting the file paths
 
-## The SetFiles class
-
 The first thing to do is set the file paths to the AHRI datasets. We use
 the `SetFiles` class for this purpose, which is required. In this
-example, I point `getFiles` to the 2020 release cycle.
+example, I point `GetFiles` to the 2020 release cycle.
 
 You can inspect the file paths by printing them out:
 
