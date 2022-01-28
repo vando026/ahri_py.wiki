@@ -1,10 +1,10 @@
-Reading in the data: the Pickle class
-=====================================
+The Pickle class: read and write methods
+========================================
 
 In this document, I describe functions for reading in the .dta datasets,
-writing them to .pkl, and loading them into memory. First, create an
-instance from the `SetFiles` class, which sets the path to the datasets.
-For example, the path to the 2020 .dta datasets is below:
+writing them to pickle (.pkl) format. First, create an instance from the
+`SetFiles` class, which sets the path to the datasets. For example, the
+path to the 2020 .dta files is given below:
 
 ``` python
 from ahri.args import SetFiles
@@ -13,11 +13,10 @@ path2020 = SetFiles(root = '~/AHRI_Data/2020')
 ```
 
 The `Pickle` class provides methods to read in single AHRI datasets. The
-class takes the root path instance, reads in the data, does some basic
-data processing, and harmonizes variable names for future merging. You
-need only to run the specific method once, which will write the data.pkl
-to the root/python subfolder. Create an instance from the `Pickle` class
-as follows:
+class also does some basic data processing and harmonizes variable names
+for future merging. You need only to run the specific method once, which
+will write the .pkl data to the root/python subfolder. Create an
+instance from the `Pickle` class as follows:
 
 ``` python
 data2020 = Pickle(paths = path2020)
@@ -48,13 +47,13 @@ then move on with your analysis without worrying about it again.
 Reading the Surveillance data: the Pickle.epi_dta method
 --------------------------------------------------------
 
-To read the large `SurveillanceEpisodes.dta` dataset, you run:
+To read the large `SurveillanceEpisodes.dta` dataset, do:
 
 ``` python
 data2020.epi_dta()
 ```
 
-The `epi_dta` alsp has a `drop_tasp` argument, which defaults to `True`.
+The `epi_dta` also has a `drop_tasp` argument, which defaults to `True`.
 The `SurveillanceEpisodes.dta` dataset is a bit overwhelming, so by
 default the `epi_dta` keeps only variables related to migration (and one
 or two others), for which this dataset is best suited. You can however
@@ -63,7 +62,7 @@ take a list. For example, let’s say you are interested in adding the
 employment variables, then:
 
 ``` python
-data2020(addvars=["UnEmployment", "CurrentlyEmployed"])
+data2020.epi_dta(addvars=["UnEmployment", "CurrentlyEmployed"])
 ```
 
 Reading the Bounded Structures data: the Pickle.pip_dta method
@@ -80,7 +79,7 @@ Writing the data
 ================
 
 After reading the data, the `Pickle` method will write a .pkl dataset to
-a to a `python` subfolder on your `root` path. The write file paths are
+a `python` subfolder on your `root` path. The write file paths are
 attributes of a `SetFiles` instance and can be accessed with:
 
 ``` python
@@ -91,13 +90,12 @@ path2020.hiv_pkl
 
 ``` python
 path2020.epi_pkl
-
-# Or
 ```
 
     ## '~/AHRI_Data/2020/python/SurveillanceEpisodes.pkl'
 
 ``` python
+# Or
 path2020.show_pkl()
 ```
 
