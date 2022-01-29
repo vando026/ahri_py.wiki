@@ -43,11 +43,6 @@ surveillance areas.
 After reading the data, the `hiv_dta` method will also write a .pkl
 dataset to a `python` subfolder on your `root` path. The write file
 paths are attributes of a `SetFiles` instance and can be accessed with:
-You need only to run the specific method once, which will write the .pkl
-data to the root/python subfolder. Note, that your decision to drop TasP
-areas will be written to the .pkl dataset, and this state will persist
-through all `ahri` methods that call the `SetFiles.hiv_pkl` dataset. If
-you don’t want this, or if you want to change it, do:
 
 ``` python
 path2020.hiv_pkl
@@ -60,6 +55,11 @@ If you wish, you can change the folder to which it writes:
 ``` python
 path2020.hiv_pkl = "/home/alain/my_other_path"
 ```
+
+Note, that your decision to drop TasP areas will be written to the .pkl
+dataset, and this state will persist through all `ahri` methods that
+call the `SetFiles.hiv_pkl` dataset, until you change it with another
+`hiv_dta` statement.
 
 The Pickle.epi_dta method
 -------------------------
