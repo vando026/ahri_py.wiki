@@ -64,7 +64,7 @@ import sys
 print(sys.path[0:2])
 ```
 
-    ['/home/alain/Seafile/Programs/Python/library/ahri', '/home/alain/Seafile/Programs/Python/library', '/home/alain/miniconda3/envs/py38/lib/python38.zip']
+    ['/home/alain/Seafile/Programs/Python/library/ahri/ahri.wiki', '/home/alain/Seafile/Programs/Python/library']
 
 
 ## Setting the file paths
@@ -78,6 +78,9 @@ The first thing to do is set the file paths to the AHRI datasets using the `SetF
 from ahri.args import SetFiles
 path2020 = SetFiles(root = '~/Seafile/AHRI_Data/2020')
 ```
+
+    Loading AHRI module
+
 
 You can inspect the paths that read the `Stata.dta` files by printing out the
 instance attribute.
@@ -103,7 +106,7 @@ Or, you can use the `show_read` method to see the file paths.
 path2020.show_read()
 ```
 
-    RD003 HIV Surveillance.dta
+    ~/Seafile/AHRI_Data/2020/RD05-99 ACDIS HIV All.dta
     ~/Seafile/AHRI_Data/2020/SurveillanceEpisodes.dta
     ~/Seafile/AHRI_Data/2020/RD01-03 ACDIS BoundedStructures.dta
 

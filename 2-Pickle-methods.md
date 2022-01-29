@@ -31,110 +31,10 @@ The `hiv_dta` method reads in the `RD05-99 ACDIS HIV All.dta` dataset. It also w
 
 ```python
 hdat = data2020.hiv_dta(drop15less = True, drop_tasp = True)
-hdat.head()
 ```
 
     File saved to /home/alain/Seafile/AHRI_Data/2020/python/ACDIS_HIV_All.pkl
     
-
-
-
-
-
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>IIntID</th>
-      <th>BSIntID</th>
-      <th>VisitDate</th>
-      <th>HIVResult</th>
-      <th>Female</th>
-      <th>Age</th>
-      <th>HIVNegative</th>
-      <th>HIVPositive</th>
-      <th>Year</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>5</th>
-      <td>16</td>
-      <td>2830.0</td>
-      <td>2009-06-02</td>
-      <td>Negative</td>
-      <td>1</td>
-      <td>56</td>
-      <td>2009-06-02</td>
-      <td>NaT</td>
-      <td>2009</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>16</td>
-      <td>2830.0</td>
-      <td>2011-05-23</td>
-      <td>Negative</td>
-      <td>1</td>
-      <td>58</td>
-      <td>2011-05-23</td>
-      <td>NaT</td>
-      <td>2011</td>
-    </tr>
-    <tr>
-      <th>21</th>
-      <td>17</td>
-      <td>9274.0</td>
-      <td>2004-02-09</td>
-      <td>Negative</td>
-      <td>1</td>
-      <td>35</td>
-      <td>2004-02-09</td>
-      <td>NaT</td>
-      <td>2004</td>
-    </tr>
-    <tr>
-      <th>20</th>
-      <td>17</td>
-      <td>9274.0</td>
-      <td>2005-06-02</td>
-      <td>Negative</td>
-      <td>1</td>
-      <td>36</td>
-      <td>2005-06-02</td>
-      <td>NaT</td>
-      <td>2005</td>
-    </tr>
-    <tr>
-      <th>8</th>
-      <td>17</td>
-      <td>9274.0</td>
-      <td>2006-06-01</td>
-      <td>Negative</td>
-      <td>1</td>
-      <td>37</td>
-      <td>2006-06-01</td>
-      <td>NaT</td>
-      <td>2006</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
 
 
 The method takes two arguments: `drop_tasp` and `drop15less`. `drop15less` drops
@@ -166,93 +66,11 @@ The `epi_dta` reads the large `SurveillanceEpisodes.dta` dataset. This dataset i
 
 ```python
 edat = data2020.epi_dta(drop_tasp = True, addvars = None)
-edat.iloc[0:5, 0:6]
 ```
 
     Reading data, this may take time...
     File saved to /home/alain/Seafile/AHRI_Data/2020/python/SurveillanceEpisodes.pkl
     
-
-
-
-
-
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>IIntID</th>
-      <th>BSIntID</th>
-      <th>Female</th>
-      <th>ExpDays</th>
-      <th>ObservationStart</th>
-      <th>ObservationEnd</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>11</td>
-      <td>2830</td>
-      <td>0</td>
-      <td>9</td>
-      <td>2000-01-01</td>
-      <td>2000-01-09</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>11</td>
-      <td>2830</td>
-      <td>0</td>
-      <td>33</td>
-      <td>2000-01-10</td>
-      <td>2000-02-11</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>11</td>
-      <td>2830</td>
-      <td>0</td>
-      <td>324</td>
-      <td>2000-02-12</td>
-      <td>2000-12-31</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>11</td>
-      <td>2830</td>
-      <td>0</td>
-      <td>9</td>
-      <td>2001-01-01</td>
-      <td>2001-01-09</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>11</td>
-      <td>2830</td>
-      <td>0</td>
-      <td>356</td>
-      <td>2001-01-10</td>
-      <td>2001-12-31</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
 
 
 The `epi_dta` method has a `drop_tasp` argument, which defaults to `True`. The
@@ -288,68 +106,10 @@ We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the
 
 ```python
 pdat = data2020.pip_dta()
-pdat.head()
 ```
 
     File saved to /home/alain/Seafile/AHRI_Data/2020/python/ACDIS_PIP.pkl
     
-
-
-
-
-
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>BSIntID</th>
-      <th>PIPSA</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>11</td>
-      <td>Southern PIPSA</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>12</td>
-      <td>Southern PIPSA</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>13</td>
-      <td>Southern PIPSA</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>14</td>
-      <td>Southern PIPSA</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>15</td>
-      <td>Southern PIPSA</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
 
 
 The primary use of this method is to identify which Bounded Structures (BSIntID) are in the
