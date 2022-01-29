@@ -69,18 +69,33 @@ print(sys.path[0:2])
 
 ## Setting the file paths
 
-The first thing to do is set the file paths to the AHRI datasets using the `SetFiles` class, which is required. The `SetFiles` class has one argument, which is the root path to the release year of the AHRI data. On my system it is  `'~/Seafile/AHRI_Data/2020'`.
+The first thing to do is set the file paths to the AHRI datasets using the `SetFiles` class, which is required. The `SetFiles` class has one argument, which is the root path to the release year of the AHRI data. On my system it is  '~/Seafile/AHRI_Data/2020'.
 
+Class
+<pre>
+SetFiles(root = "")
+</pre>
 
+Parameter
+
+<pre>
+path : str : the root path to the folder that contains the .dta datasets. 
+</pre>
+
+Methods
+
+<pre>
+show_read : shows the paths for reading the .dta datasets. 
+show_pkl : shows the paths for writing the .pkl files.
+</pre>
+
+Example
 
 
 ```python
 from ahri.args import SetFiles
 path2020 = SetFiles(root = '~/Seafile/AHRI_Data/2020')
 ```
-
-    Loading AHRI module
-
 
 You can inspect the paths that read the `Stata.dta` files by printing out the
 instance attribute.
