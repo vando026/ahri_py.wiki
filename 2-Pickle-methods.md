@@ -106,27 +106,20 @@ If they exist, the .pkl files can be quickly loaded into memory using the `get_h
 Function
 <pre>
 get_hiv(path = SetFiles().hiv_pkl)
-</pre>
 
-Parameter
-
-<pre>
-path : str : the file path to the .pkl file. This should be an attribute from the SetFiles.hiv_pkl class. 
+    Parameter
+    path : str : File path to the .pkl file. Should be a SetFiles.hiv_pkl attribute. 
 </pre>
 
 Function
 <pre>
 get_epi(path = SetFiles().epi_pkl)
-</pre>
 
-Parameter
-
-<pre>
-path : str : the file path to the .pkl file. This should be an attribute from the SetFiles.epi_pkl class. 
+    Parameter
+    path : str : File path to the .pkl file. Should be a SetFiles.hiv_pkl attribute. 
 </pre>
 
 Example
-
 
 
 ```
