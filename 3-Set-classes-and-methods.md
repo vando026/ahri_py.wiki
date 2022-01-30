@@ -85,11 +85,11 @@ hdat_fem.Age.value_counts()
 
 
 
-`Function
+Function
 
-set_hiv(args, dat = None)
+> set_hiv(args, dat = None)
 
 Parameters
-    args : obj       : object from SetArgs. 
-    dat  : dataframe : pandas dataframe fro get_hiv function. 
-`
+>    args : obj       : object from SetArgs. <br>
+>    dat  : dataframe : pandas dataframe fro get_hiv function. 
+
