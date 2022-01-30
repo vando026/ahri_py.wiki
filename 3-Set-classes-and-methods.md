@@ -1,6 +1,5 @@
-# Setting the data 
-
 There is one class for setting arguments and and several functions for subsetting the data. 
+
 ## The SetArgs class
 
 The  `SetArgs` class is used to set and pass parameters to `ahri` functions. 
