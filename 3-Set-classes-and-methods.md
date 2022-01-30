@@ -1,5 +1,6 @@
 # Setting the data 
 
+There is one class for setting arguments and and several functions for subsetting the data. 
 ## The SetArgs class
 
 The  `SetArgs` class is used to set and pass parameters to `ahri` functions. 
@@ -13,14 +14,16 @@ SetArgs(paths = SetFiles(), years = np.arange(2005, 2020), age = {"Fem": [15, 49
 <br />
 Parameters:<br />
 <pre>
-paths : obj : an instance from the SetFiles() class. 
+paths : obj  : an instance from the SetFiles() class. 
 years : list : keep only observations from the specified years. 
-age : dict : set the age ranges for males ("Mal") and females ("Fem").
-agecat : list : a list of age intervals to great age groups.
-ageby : int : if agecat is None, then age categories are created using the min and max of age and the value for ageby.
-nsim : int : number of imputations for the HIV seroconversion dates.
-impute_method : str : type of imputation: random or mid.
-mcores : int : number of cores to use for incidence rate estimation, uses the multiprocessing library to select cores. 
+age   : dict : set the age ranges for males ("Mal") and females ("Fem").
+agecat: list : a list of age intervals to great age groups.
+ageby : int  : if agecat is None, then age categories are created using the min and max of age and the
+               value for ageby.
+nsim  : int  : number of imputations for the HIV seroconversion dates.
+impute_method: str : type of imputation: random or mid.
+mcores : int : number of cores to use for incidence rate estimation, uses the multiprocessing library to 
+               select cores. 
 </pre> 
 
 Example
@@ -50,8 +53,8 @@ set_data(dat, args)
 </pre>
 Parameters
 <pre>
-dat : pandas.dataframe : a dataset from the 1get_hiv1 function.
-args : obj : the argument attributes from the `SetArgs` instance.
+dat  : pd.dataframe : a dataset from the 1get_hiv1 function.
+args : obj          : the argument attributes from the SetArgs instance.
 </pre>
 
 Example
@@ -59,9 +62,9 @@ Example
 
 ```python
 from ahri.utils import get_hiv, set_data
-args_fem_16_25 = SetArgs(paths = path2020, age = {"Fem": [16, 25]})
-hdat = get_hiv(args_fem_16_25.paths.hiv_pkl)
-hdat_fem = set_data(hdat, args_fem_16_25)
+fem_16_25 = SetArgs(paths = path2020, age = {"Fem": [16, 25]})
+hdat = get_hiv(fem_16_25.paths.hiv_pkl)
+hdat_fem = set_data(hdat, fem_16_25)
 hdat_fem.Age.value_counts()
 ```
 
@@ -82,7 +85,11 @@ hdat_fem.Age.value_counts()
 
 
 
+`Function
 
-```python
+set_hiv(args, dat = None)
 
-```
+Parameters
+    args : obj       : object from SetArgs. 
+    dat  : dataframe : pandas dataframe fro get_hiv function. 
+`
