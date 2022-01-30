@@ -1,4 +1,4 @@
-## AHRI standard production datasets
+# AHRI standard production datasets
 
 For the `ahri` library to work, you will need to request five standard production datasets from the [AHRI Data Centre]( https://www.ahri.org/research/#research-department ). For the 2020 release cycle, these standard production datasets are called: 
 
@@ -71,22 +71,16 @@ print(sys.path[0:2])
 
 The first thing to do is set the file paths to the AHRI datasets using the `SetFiles` class, which is required. The `SetFiles` class has one argument, which is the root path to the release year of the AHRI data. On my system it is  '~/Seafile/AHRI_Data/2020'.
 
-Class
 <pre>
-SetFiles(root = "")
-</pre>
+Class
+    SetFiles(root = "")
 
 Parameter
-
-<pre>
-path : str : the root path to the folder that contains the .dta datasets. 
-</pre>
+    path : str : the root path to the folder that contains the .dta datasets. 
 
 Methods
-
-<pre>
-show_read : shows the paths for reading the .dta datasets. 
-show_pkl : shows the paths for writing the .pkl files.
+    show_read : shows the paths for reading the .dta datasets. 
+    show_pkl : shows the paths for writing the .pkl files.
 </pre>
 
 Example
@@ -96,6 +90,9 @@ Example
 from ahri.args import SetFiles
 path2020 = SetFiles(root = '~/Seafile/AHRI_Data/2020')
 ```
+
+    Loading AHRI module
+
 
 You can inspect the paths that read the `Stata.dta` files by printing out the
 instance attribute.
@@ -130,7 +127,7 @@ path2020.show_read()
 
 Since the standard production .dta names should be (mostly) consistent, the only parameter that needs to be
 changed is the folder path. Thus, to call in the .dta datasets from the 2019 release
-cycle on my system, I do:
+cycle on my system, I would do:
 
 
 
