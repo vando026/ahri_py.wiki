@@ -1,4 +1,4 @@
-# AHRI standard production datasets
+## AHRI standard production datasets
 
 For the `ahri` library to work, you will need to request five standard production datasets from the [AHRI Data Centre]( https://www.ahri.org/research/#research-department ). For the 2020 release cycle, these standard production datasets are called: 
 
@@ -73,14 +73,15 @@ The first thing to do is set the file paths to the AHRI datasets using the `SetF
 
 <pre>
 Class
+
     SetFiles(root = "")
 
 Parameter
-    path : str : the root path to the folder that contains the .dta datasets. 
+    root : str : Root path to the folder of .dta datasets. 
 
 Methods
-    show_read : shows the paths for reading the .dta datasets. 
-    show_pkl : shows the paths for writing the .pkl files.
+    show_read : Shows the read paths to the .dta datasets. 
+    show_pkl  : Shows the write paths to the .pkl files.
 </pre>
 
 Example
@@ -127,7 +128,7 @@ path2020.show_read()
 
 Since the standard production .dta names should be (mostly) consistent, the only parameter that needs to be
 changed is the folder path. Thus, to call in the .dta datasets from the 2019 release
-cycle on my system, I would do:
+cycle on my system, I do:
 
 
 
