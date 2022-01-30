@@ -55,17 +55,7 @@ can change from year to year.)
 The `ahri` library is in development, and can be cloned from the GitHub repo:
 https://github.com/vando026/ahri_py. After cloning, set your working 
 directory to the repo. Alternatively, make sure you clone the repo to a
-folder that is on Python's system path. For example, the first few paths are shown on my system: 
-
-
-
-```python
-import sys
-print(sys.path[0:2])
-```
-
-    ['/home/alain/Seafile/Programs/Python/library/ahri/ahri.wiki', '/home/alain/Seafile/Programs/Python/library']
-
+folder that is on Python's system path. See the explanation [here](https://thinkingneuron.com/how-to-add-a-new-path-to-the-system-path-variable-in-python/). 
 
 ## Setting the file paths
 
