@@ -1,4 +1,4 @@
-# AHRI standard production datasets
+## AHRI standard production datasets
 
 For the `ahri` library to work, you will need to request five standard production datasets from the [AHRI Data Centre]( https://www.ahri.org/research/#research-department ). For the 2020 release cycle, these standard production datasets are called: 
 
@@ -130,7 +130,7 @@ path2020.show_read()
 
 Since the standard production .dta names should be (mostly) consistent, the only parameter that needs to be
 changed is the folder path. Thus, to call in the .dta datasets from the 2019 release
-cycle on my system, I would do:
+cycle on my system, I do:
 
 
 
