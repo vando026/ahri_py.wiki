@@ -6,10 +6,9 @@ There is one class for setting arguments and and several functions for subsettin
 The  `SetArgs` class is used to set and pass parameters to `ahri` functions. 
 
 Class
-<pre>
-SetArgs(paths = SetFiles(), years = np.arange(2005, 2020), age = {"Fem": [15, 49], "Mal": [15, 54]}, 
+
+>SetArgs(paths = SetFiles(), years = np.arange(2005, 2020), age = {"Fem": [15, 49], "Mal": [15, 54]}, 
  agecat = None, ageby = 5, nsim = 1, impute_method = None, mcores = mp.cpu_count()) 
-</pre>
         
 <br />
 Parameters:<br />
@@ -85,11 +84,62 @@ hdat_fem.Age.value_counts()
 
 
 
+
+```python
+## The set_hiv and set_epi functions
+
+These functions load the HIV and Surveillance pickle files and subset the data according to the arguments.  
+```
+
+
+      File "<ipython-input-4-29b64760a2e8>", line 3
+        These functions load the HIV and Surveillance pickle files and subset the data according to the arguments.
+              ^
+    SyntaxError: invalid syntax
+
+
+
 Function
 
-> set_hiv(args, dat = None)
+<pre>
+set_hiv(args, dat = None)
+</pre>
 
 Parameters
->    args : obj       : object from SetArgs. <br>
->    dat  : dataframe : pandas dataframe fro get_hiv function. 
+<pre>
+args : obj       : object from SetArgs. 
+dat  : dataframe : pandas dataframe fro get_hiv function. If None, get_hiv is called. 
+</pre>
 
+Example
+
+
+```python
+from ahri.utils import set_hiv, set_epi
+mal_25_54 = SetArgs(paths = path2020, age = {"Mal": [25, 54]})
+hdat = set_hiv(mal_25_54)
+edat = set_epi(mal_25_54)
+```
+
+## The get_repeat_testers function
+This function creates a datasets of HIV repeat testers, who have a fist HIV negative test date followed by one or more valied HIV test dates.
+
+Function
+
+<pre>
+get_repeat_testers(dat)
+</pre>
+
+Parameters
+<pre>
+dat  : dataframe : pandas dataframe from either get_hiv or set_hiv.
+</pre>
+
+Example
+
+
+```python
+from ahri.utils import get_repeat_testers
+all_hiv = SetArgs(paths = path2020, age = {"Mal": [16, 54], "Fem": [16, 49]})
+rtdat = get_repeat_testers(dat = set_hiv(all_hiv))
+```

@@ -13,49 +13,47 @@ Pickle(paths = SetFiles())
 
 Parameter
 <pre>
-paths : str : the paths to the folder that contains the .dta datasets. Should be an instance of SetFiles().
+paths : str : The paths to the folder that contains the .dta datasets. 
+              Should be an instance of SetFiles().
 </pre>
+
 
 Methods
 
 <pre>
 hiv_dta(drop15less = True, drop_tasp = True)
 
-<pre>
 Parameters:
-drop15less : boolean : drops all HIV tests from participants less than 15 years of age.
-drop_tasp: boolean : drops all PIP areas.
-</pre>
+    drop15less : boolean : drops all HIV tests from participants less than 15 years of age.
+    drop_tasp: boolean : drops all PIP areas.
+
 epi_dta(drop_tasp = True, addvars = None)
-<pre>
+
 Parameters:
-drop_tasp: boolean : drops all PIP areas. 
-addvars: list : add variables to the subset of variables selected from the .dta dataset.
-</pre>
+    drop_tasp: boolean : drops all PIP areas. 
+    addvars: list : add variables to the subset of variables selected from the .dta dataset.
+
 pip_dta()
-<pre>
-Parameters:
-None
+
+    Parameters:
+    None
 </pre>
-</pre>
-Example:
+
+Example
 
 
-```python
+```
 from ahri.args import SetFiles
 from ahri.read import Pickle
 path2020 = SetFiles(root = '/home/alain/Seafile/AHRI_Data/2020')
 data2020 = Pickle(paths = path2020)
 ```
 
-    Loading AHRI module
-
-
 ## The Pickle.hiv_dta method
-The `hiv_dta` method reads in the `RD05-99 ACDIS HIV All.dta` dataset. It also writes it to a .pkl file, and prints this path when done. In 2017, TasP areas to the North of the PIP surveillance area were added to the datasets. I think it is safe to drop TasP observations if your analysis includes data prior to 2017. No-one has systematically studied the demographic and health differences between the TasP and PIP surveillance areas. Note, that your decision to drop TasP observations will persist until you change it with another `hiv_dta` statement.
+The `hiv_dta` method reads in the `RD05-99 ACDIS HIV All.dta` dataset, writes it to a .pkl file, and prints this path when done. In 2017, TasP areas to the North of the PIP surveillance area were added to the datasets. I think it is safe to drop TasP observations if your analysis includes data prior to 2017. No-one has systematically studied the demographic and health differences between the TasP and PIP surveillance areas. Note, that your decision to drop TasP observations will persist until you change it with another `hiv_dta` statement.
 
 
-```python
+```
 hdat = data2020.hiv_dta(drop15less = True, drop_tasp = True)
 ```
 
@@ -67,7 +65,7 @@ hdat = data2020.hiv_dta(drop15less = True, drop_tasp = True)
 The `epi_dta` reads the large `SurveillanceEpisodes.dta` dataset. This dataset is large, approx. ~6 million rows. On my system it takes around 34 seconds to read the Surveillance .dta dataset. 
 
 
-```python
+```
 edat = data2020.epi_dta(drop_tasp = True, addvars = None)
 ```
 
@@ -83,7 +81,7 @@ dataset is best suited. You can however include addtional variables using the
 in adding the employment variables, then do:
 
 
-```python
+```
 # code not run
 # data2020.epi_dta(addvars=["CurrentEmployment", "EmploymentType"])
 ```
@@ -93,7 +91,7 @@ We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the
 TasP areas so they can be dropped from the HIV and Surveillance datasets. 
 
 
-```python
+```
 pdat = data2020.pip_dta()
 ```
 
@@ -131,7 +129,7 @@ Example
 
 
 
-```python
+```
 from ahri.utils import get_hiv, get_epi
 
 hiv_dat = get_hiv(path = path2020.hiv_pkl)
