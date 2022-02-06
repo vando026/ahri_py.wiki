@@ -30,36 +30,59 @@ AHRI_Data
 |     SurveillanceEpisodesExtended.dta
 |     RD03-99 ACDIS WGH ALL.dta
 |     RD04-99 ACDIS MGH ALL.dta
-|     RD01-03 ACDIS BoundedStructures.dta      
+|     RD01-03 ACDIS BoundedStructures.dta
+|     --- python
 |---2019
 |     RD05-99 ACDIS HIV All.dta
 |     SurveillanceEpisodesExtended.dta
 |     RD03-99 ACDIS WGH ALL.dta
 |     RD04-99 ACDIS MGH ALL.dta
-|     RD01-03 ACDIS BoundedStructures.dta      
+|     RD01-03 ACDIS BoundedStructures.dta
+|     --- python
 |---2020
 |     RD05-99 ACDIS HIV All.dta
 |     SurveillanceEpisodes.dta
 |     RD03-99 ACDIS WGH ALL.dta
 |     RD04-99 ACDIS MGH ALL.dta
-|     RD01-03 ACDIS BoundedStructures.dta      
+|     RD01-03 ACDIS BoundedStructures.dta
+|     --- python
 ```
 
 So folder 2020 holds the datasets from the 2020 release year. Please make sure you are
 putting the datasets in the proper release year folder. (Note that the dataset names
-can change from year to year.) 
+can change from year to year.) **Please create a subfolder called python in each release year folder.** This where your Python pickle (.pkl) files will be saved. 
 
 
 ## Install the library
 
-The `ahri` library is in development, and can be cloned from the GitHub repo:
-https://github.com/vando026/ahri_py. After cloning, set your working 
-directory to the repo. Alternatively, make sure you clone the repo to a
-folder that is on Python's system path. See the explanation [here](https://thinkingneuron.com/how-to-add-a-new-path-to-the-system-path-variable-in-python/). 
+The `ahri` library is in development, and can be installed from the Python Package Index (PIP). The project is here: https://pypi.org/project/ahri/. Preferably, create a python virtual or conda environment, and then.
+
+`pip install ahri`
+
+
+
 
 ## Setting the file paths
 
-The first thing to do is set the file paths to the AHRI datasets using the `SetFiles` class, which is required. The `SetFiles` class has one argument, which is the root path to the release year of the AHRI data. 
+The first thing to do is set the file paths to the AHRI datasets using the `SetArgs` class, which is required. To get started, we create an instance of the `SetArgs` class with a root argument. The root is the path to the release year of the AHRI datasets. 
+
+
+
+
+
+
+
+
+
+```python
+from ahri.args import SetArgs
+args2020 = SetArgs(root = '/home/alain/Seafile/AHRI_Data/2020')
+```
+
+    Loading AHRI module
+
+
+Behind the scenes, the file paths are set using the `SetFiles` class:
 
 <pre>
 Class
@@ -74,58 +97,81 @@ Methods
     show_pkl  : Shows the write paths to the .pkl files.
 </pre>
 
-Example
+You can inspect the paths that read the `stata.dta` files by printing out the
+instance attribute. A warning will be issued if the python subfolder is not found. 
 
 
 ```python
-from ahri.args import SetFiles
-path2020 = SetFiles(root = '~/Seafile/AHRI_Data/2020')
+print(args2020.hivfile)
+print(args2020.epifile)
+print(args2020.bsifile)
 ```
 
-    Loading AHRI module
+    /home/alain/Seafile/AHRI_Data/2020/RD05-99 ACDIS HIV All.dta
+    /home/alain/Seafile/AHRI_Data/2020/SurveillanceEpisodes.dta
+    /home/alain/Seafile/AHRI_Data/2020/RD01-03 ACDIS BoundedStructures.dta
 
 
-You can inspect the paths that read the `Stata.dta` files by printing out the
-instance attribute.
+The `SetArgs` class inherits the methods of the `SetFiles` class. Therefore, you can use the `show_read` and `show_pkl` methods to see the read and write file paths. 
 
+
+```python
+args2020.show_read()
+```
+
+    /home/alain/Seafile/AHRI_Data/2020/RD05-99 ACDIS HIV All.dta
+    /home/alain/Seafile/AHRI_Data/2020/SurveillanceEpisodes.dta
+    /home/alain/Seafile/AHRI_Data/2020/RD01-03 ACDIS BoundedStructures.dta
 
 
 
 ```python
-print(path2020.hivfile)
-print(path2020.epifile)
-print(path2020.bsifile)
+args2020.show_pkl()
 ```
 
-    ~/Seafile/AHRI_Data/2020/RD05-99 ACDIS HIV All.dta
-    ~/Seafile/AHRI_Data/2020/SurveillanceEpisodes.dta
-    ~/Seafile/AHRI_Data/2020/RD01-03 ACDIS BoundedStructures.dta
-
-
-Or, you can use the `show_read` method to see the file paths. 
-
-
-```python
-path2020.show_read()
-```
-
-    ~/Seafile/AHRI_Data/2020/RD05-99 ACDIS HIV All.dta
-    ~/Seafile/AHRI_Data/2020/SurveillanceEpisodes.dta
-    ~/Seafile/AHRI_Data/2020/RD01-03 ACDIS BoundedStructures.dta
+    /home/alain/Seafile/AHRI_Data/2020/python/ACDIS_HIV_All.pkl
+    /home/alain/Seafile/AHRI_Data/2020/python/SurveillanceEpisodes.pkl
+    /home/alain/Seafile/AHRI_Data/2020/python/ACDIS_PIP.pkl
 
 
 ## Changing to different release versions
 
-Since the standard production .dta names should be (mostly) consistent, the only parameter that needs to be
-changed is the folder path. Thus, to call in the .dta datasets from the 2019 release
-cycle on my system, I do:
-
-
-
-
-
+If you want to read from the 2019 datasets (by example), you should instantiate a new instance of the `SetArgs` class. In the below case, I did not yet create the required python subfolder on my system (naughty), so a warning is raised. 
 
 
 ```python
-path2019 = SetFiles(root = '~/Seafile/AHRI_Data/2019')
+args2019 = SetArgs(root = '~/Seafile/AHRI_Data/2019')
+args2019.show_read()
 ```
+
+    ahri: Warning! check if directory ~/Seafile/AHRI_Data/2019/python exists
+    ~/Seafile/AHRI_Data/2019/RD05-99 ACDIS HIV All.dta
+    ~/Seafile/AHRI_Data/2019/SurveillanceEpisodes.dta
+    ~/Seafile/AHRI_Data/2019/RD01-03 ACDIS BoundedStructures.dta
+
+
+## The SetArgs class
+The SetArgs class is used to set and pass parameters to ahri functions.
+
+Class
+<pre>
+SetArgs(root, years = np.arange(2005, 2020), age = {"Fem": [15, 49], "Mal": [15, 54]}, 
+ agecat = None, ageby = 5, nsim = 1, impute_method = None, mcores = mp.cpu_count()) 
+</pre>
+
+Parameters:<br />
+<pre>
+root  : str  : the path to the release year folder with the AHRI datasets. 
+years : list : keep only observations from the specified years. 
+age   : dict : set the age ranges for males ("Mal") and females ("Fem").
+agecat: list : a list of age intervals to great age groups.
+ageby : int  : if agecat is None, then age categories are created using the min and max of age and the
+               value for ageby.
+nsim  : int  : number of imputations for the HIV seroconversion dates.
+drop_tasp : bool : Drop observations from the Northern (TasP) areas.   
+impute_method: str : type of imputation: random or mid.
+mcores : int : number of cores to use for incidence rate estimation, uses the multiprocessing library to 
+               select cores. 
+</pre> 
+
+We have described the root argument. In the next vignettes, I describe how the `SetArgs` class is used. 
