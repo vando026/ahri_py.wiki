@@ -1,6 +1,6 @@
 # The DataProc class: read and write methods
 
-The `DataProc` class provides methods to read in the Stata .dta files. It takes a single argument, which is an instance from the `SetArgs` class.  *You need to create this subfolder yourself.* If you dont, you will get an warning message prompting you to do so. On my system, the subfolder is: '/home/alain/Seafile/AHRI_Data/2020/python'. 
+The `DataProc` class provides methods to read in the Stata .dta files. It takes a single argument, which is an instance from the `SetArgs` class.
 
 Class
 <pre>
@@ -110,8 +110,7 @@ in adding the employment variables, then do:
 ```
 
 ## The DataProc.pip_dta method
-We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the `pip_dta` method.  The primary function of this method is to identify which Bounded Structures (BSIntID) are in the
-TasP areas. In 2017, TasP areas to the North of the PIP surveillance area were added to the datasets. I think it is safe to drop these Northern areas if your analysis includes data prior to 2017. No-one has systematically studied the demographic and health differences between the Southern (ACDIS) and Northern (TasP) surveillance areas. My preference is to drop the TasP observations. 
+We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the `pip_dta` method.  The method return a dataframe of the BSIntID and area of the bounded structure. 
 
 
 ```python
@@ -133,7 +132,9 @@ edat = data2020.get_epi()
 ```
 
 ## Set data methods
-The `DataProc` class provides several methods for subsetting the AHRI datasets, for example by year, sex, and age. The `SetArgs` class is useful for ensuring that the year, age, and sex criteria (and other values) are standard across the instance methods. For the 2020 release data, let's say that we only want to work with observations from years 2010 to 2015, and for young men and women aged 15  to 24 years. We pass these values to the `years` and `age` arguments:
+The `DataProc` class provides several methods for subsetting the AHRI datasets, for example by year, sex, and age. The `SetArgs` class is useful for ensuring that the year, age, and sex criteria (and other values) are standard across the instance methods. For the 2020 release data, let's say that we only want to work with observations from years 2010 to 2015, and for young men and women aged 15  to 24 years. We pass these values to the `years` and `age` arguments. 
+
+In addition, I ask that observations from the TasP areas be dropped, which is the default anyway.  In 2017, TasP areas to the North of the PIP surveillance area were added to the standard release datasets. No-one has systematically studied the demographic and health differences between the Southern (ACDIS) and Northern (TasP) surveillance areas. I therefore think it is safe to drop these Northern areas if your analysis includes data prior to 2017. 
 
 
 ```python
@@ -142,7 +143,8 @@ from ahri.dataproc import DataProc
 args_young = SetArgs(
     root = '/home/alain/Seafile/AHRI_Data/2020',
     years = [y for y in range(2010, 2016)], 
-    age = {"Fem": [15, 24], "Mal": [15, 24]})
+    age = {"Fem": [15, 24], "Mal": [15, 24]},
+    drop_tasp = True)
 dat_young = DataProc(args_young)
 ```
 
