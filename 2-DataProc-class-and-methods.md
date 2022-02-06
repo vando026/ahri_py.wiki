@@ -110,7 +110,7 @@ in adding the employment variables, then do:
 ```
 
 ## The DataProc.pip_dta method
-We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the `pip_dta` method.  The method return a dataframe of the BSIntID and area of the bounded structure. 
+We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the `pip_dta` method.  The method returns a dataframe of the Bounded Structure ID (BSIntID) and area of the BSIntID. 
 
 
 ```python
@@ -134,7 +134,7 @@ edat = data2020.get_epi()
 ## Set data methods
 The `DataProc` class provides several methods for subsetting the AHRI datasets, for example by year, sex, and age. The `SetArgs` class is useful for ensuring that the year, age, and sex criteria (and other values) are standard across the instance methods. For the 2020 release data, let's say that we only want to work with observations from years 2010 to 2015, and for young men and women aged 15  to 24 years. We pass these values to the `years` and `age` arguments. 
 
-In addition, I ask that observations from the TasP areas be dropped, which is the default anyway.  In 2017, TasP areas to the North of the PIP surveillance area were added to the standard release datasets. No-one has systematically studied the demographic and health differences between the Southern (ACDIS) and Northern (TasP) surveillance areas. I therefore think it is safe to drop these Northern areas if your analysis includes data prior to 2017. 
+In addition, I ask that observations from the TasP areas be dropped using the `drop_tasp` argument, which is the default anyway.  In 2017, TasP areas to the North of the PIP surveillance area were added to the standard release datasets. No-one has systematically studied the demographic and health differences between the Southern (ACDIS) and Northern (TasP) surveillance areas. I therefore think it is safe to drop these Northern areas if your analysis includes data prior to 2017. 
 
 
 ```python
@@ -185,7 +185,7 @@ print(esdat.shape)
 
 
 ## The DataProc.get_repeat_testers method
-This method creates a datasets of HIV repeat testers, who have a fist HIV negative test date followed by one or more valid HIV test dates.
+This method creates a datasets of HIV repeat testers, who have a first HIV negative test date followed by one or more valid HIV test dates.
 
 
 ```python
