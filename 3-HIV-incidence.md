@@ -102,7 +102,9 @@ dir(inc_fem_16_49)[27:]
 
 `hdat` is the HIV test data; `edat` is the episodes dataset; `rtdat` is the repeat testers dataset; and `pop_n` are the weights used for adjusting the HIV incidence by age. 
 
-Compared with its `R` [counterpart](https://github.com/vando026/ahri/wiki/5A-HIV-functions#crude-incidence), this python library is optimized for the incidence rate calculations. For example, for ~11,000 female repeat-testers aged 15--49 years between 2015 and 2019, the time taken for 300 simulations on my Dell laptop with 12 cores is less than 1.5 seconds.
+## Profiling
+
+The time profiles are on my Dell laptop with 12 cores for ~11,000 female repeat-testers (aged 15--49 years) between 2015 and 2019. Using the `getIncidence` function from the [ahri R library](https://github.com/vando026/ahri/wiki/5B-HIV-functions#putting-it-all-together), the time taken for 300 imputed datasets is ~4.5 minutes. Using the `inc_randpoint` method, the time taken is less than 1.5 seconds. 
 
 
 ```python
