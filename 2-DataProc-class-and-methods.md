@@ -1,6 +1,6 @@
 # The DataProc class: read and write methods
 
-The `DataProc` class provides methods to read in the Stata .dta files. It takes a single argument, which is an instance from the `SetArgs` class.
+The `DataProc` class provides methods to read in the standard AHRI .dta files (these are Stata files). It takes a single argument, which is an instance from the `SetArgs` class.
 
 Class
 <pre>
@@ -93,13 +93,10 @@ edat = data2020.epi_dta(addvars = None)
 ```
 
     Reading data, this may take time...
-    File saved to /home/alain/Seafile/AHRI_Data/2020/python/SurveillanceEpisodes.pkl
-    
 
 
 The `SurveillanceEpisodes.dta` dataset is a bit overwhelming, so by default the `epi_dta`
-keeps only variables related to migration (and one or two others), for which this
-dataset is best suited. You can however include addtional variables using the
+keeps only variables related to demographics (age, sex, date of birth, bounded structure residence, etc). You can however include addtional variables using the
 `addvars` argument, which must take a list. For example, you are interested
 in adding the employment variables, then do:
 
@@ -121,9 +118,11 @@ pdat = data2020.pip_dta()
     
 
 
+The `*_dta` methods need only to be run once for conversion to .pkl files. Thereafter, you can use the get methods to repeatedly the load the files into memory, as described below. 
+
 ##  Loading the pickle files
 
-If they exist, the .pkl files can be quickly loaded into memory using the `get_hiv` and `get_epi` functions. The `epi_dat` method takes less than a second to load the large `SurveillanceEpisodes.pkl` datasets. 
+If they exist, the .pkl files can be quickly loaded into memory using the `get_hiv` and `get_epi` functions. The `epi_dat` method takes less than a second to load the large `SurveillanceEpisodes.pkl` dataset. 
 
 
 ```python
@@ -132,9 +131,20 @@ edat = data2020.get_epi()
 ```
 
 ## Set data methods
-The `DataProc` class provides several methods for subsetting the AHRI datasets, for example by year, sex, and age. The `SetArgs` class is useful for ensuring that the year, age, and sex criteria (and other values) are standard across the instance methods. For the 2020 release data, let's say that we only want to work with observations from years 2010 to 2015, and for young men and women aged 15  to 24 years. We pass these values to the `years` and `age` arguments. 
+The `DataProc` class provides several methods for subsetting the AHRI datasets by year, age, and sex (and other values). The `SetArgs` class is useful for ensuring that subsetting is standardized across the instance methods. The subsetting is done using the `set_data` method. 
 
-In addition, I ask that observations from the TasP areas be dropped using the `drop_tasp` argument, which is the default anyway.  In 2017, TasP areas to the North of the PIP surveillance area were added to the standard release datasets. No-one has systematically studied the demographic and health differences between the Southern (ACDIS) and Northern (TasP) surveillance areas. I therefore think it is safe to drop these Northern areas if your analysis includes data prior to 2017. 
+
+Function
+<pre>
+set_data(dat)
+</pre>
+
+Parameter
+<pre>
+dat : df : A pandas datasframe which is subset according to a SetArgs instance.
+</pre>
+
+In the example below, for the 2020 release data, we only work with observations from years 2010 to 2015, and for young men and women aged 15  to 24 years. In addition, observations from the TasP areas be dropped using the `drop_tasp` argument, which is the default anyway.  In 2017, TasP areas to the North of the PIP surveillance area were added to the standard release datasets. No-one has systematically studied the demographic and health differences between the Southern (ACDIS) and Northern (TasP) surveillance areas. I therefore think it is safe to drop these Northern areas if your analysis includes data prior to 2017. 
 
 
 ```python

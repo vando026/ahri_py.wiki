@@ -53,11 +53,35 @@ putting the datasets in the proper release year folder. (Note that the dataset n
 can change from year to year.) **Please create a subfolder called python in each release year folder.** This where your Python pickle (.pkl) files will be saved. 
 
 
+
+
 ## Install the library
 
-The `ahri` library is in development, and can be installed from the Python Package Index (PIP). The project is here: https://pypi.org/project/ahri/. Preferably, create a python virtual or conda environment, and then.
+The `ahri` library is in development, and can be installed as follows:
 
-`pip install ahri`
+1) Clone the github repo and cd into the repo directory:
+
+<pre>
+git clone git@github.com:vando026/ahri_py.git
+cd ahri_py
+</pre>
+
+2) Create a python virtual environment in the ahri_py directory (see [here](https://python.land/virtual-environments/virtualenv) for details):
+
+<pre>
+python3 -m venv ahri_env
+source ahri_env/bin/activate
+</pre>
+
+3) The last step is to build the library on your system and then install it. In the ahri_py directory:
+
+<pre>
+python3 -m pip install --upgrade build
+python3 -m build
+pip install . 
+</pre>
+
+Yes, I know, why not just pip install from PyPi? Because compiling the wheel (.whl) files for different os platforms is complicated and tedious (especially since there are cython.pyx files). 
 
 
 
@@ -174,4 +198,4 @@ mcores : int : number of cores to use for incidence rate estimation, uses the mu
                select cores. 
 </pre> 
 
-We have described the root argument. In the next vignettes, I describe how the `SetArgs` class is used. 
+We have described the root argument. In the next vignettes, I describe usage of `SetArgs` in greater detail. 
