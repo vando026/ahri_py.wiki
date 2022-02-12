@@ -81,10 +81,7 @@ python3 -m build
 pip install . 
 </pre>
 
-Yes, I know, why not just pip install from PyPi? Because compiling the wheel (.whl) files for different os platforms is complicated and tedious (especially since there are cython.pyx files). 
-
-
-
+Why not just pip install from PyPi? Because compiling the wheel (.whl) files for different os platforms is complicated and tedious (especially since there are cython.pyx files). Installation has only been tested on Linux Debian. 
 
 ## Setting the file paths
 
@@ -196,6 +193,7 @@ drop_tasp : bool : Drop observations from the Northern (TasP) areas.
 impute_method: str : type of imputation: random or mid.
 mcores : int : number of cores to use for incidence rate estimation, uses the multiprocessing library to 
                select cores. 
+verbose : bool : Show the progress bar. 
 </pre> 
 
 We have described the root argument. In the next vignettes, I describe usage of `SetArgs` in greater detail. 
