@@ -69,9 +69,6 @@ args2020 = SetArgs(root = '/home/alain/Seafile/AHRI_Data/2020')
 data2020 = DataProc(args2020)
 ```
 
-    Loading AHRI module
-
-
 ## The DataProc.hiv_dta method
 The `hiv_dta` method reads in the `RD05-99 ACDIS HIV All.dta` dataset, writes it to a .pkl file, and prints this path when done. 
 
@@ -118,7 +115,7 @@ pdat = data2020.pip_dta()
     
 
 
-The `*_dta` methods need only to be run once for conversion to .pkl files. Thereafter, you can use the get methods to repeatedly the load the files into memory, as described below. 
+The `*_dta` methods need only to be run once for conversion to .pkl files. Thereafter, you can use the get methods to repeatedly load the .pkl files into memory, as described below. 
 
 ##  Loading the pickle files
 
@@ -131,7 +128,7 @@ edat = data2020.get_epi()
 ```
 
 ## Set data methods
-The `DataProc` class provides several methods for subsetting the AHRI datasets by year, age, and sex (and other values). The `SetArgs` class is useful for ensuring that subsetting is standardized across the instance methods. The subsetting is done using the `set_data` method. 
+The `DataProc` class provides several methods for subsetting the AHRI datasets according to the year, age, and sex arguments passed to `SetArgs`. This is used to standardize the subsetting of datsets across the instance methods. The subsetting is done using the `set_data` method. 
 
 
 Function
@@ -144,7 +141,7 @@ Parameter
 dat : df : A pandas datasframe which is subset according to a SetArgs instance.
 </pre>
 
-In the example below, for the 2020 release data, we only work with observations from years 2010 to 2015, and for young men and women aged 15  to 24 years. In addition, observations from the TasP areas be dropped using the `drop_tasp` argument, which is the default anyway.  In 2017, TasP areas to the North of the PIP surveillance area were added to the standard release datasets. No-one has systematically studied the demographic and health differences between the Southern (ACDIS) and Northern (TasP) surveillance areas. I therefore think it is safe to drop these Northern areas if your analysis includes data prior to 2017. 
+In the example below, for the 2020 release data, we select observations from 2010 to 2015, and for young men and women aged 15  to 24 years. In addition, observations from the TasP areas are dropped using the `drop_tasp` argument, which is the default.  In 2017, TasP areas to the North of the PIP surveillance area were added to the standard release datasets. No-one has systematically studied the demographic and health differences between the Southern (ACDIS) and Northern (TasP) surveillance areas. I therefore think it is safe to drop these Northern areas if your analysis includes data prior to 2017. 
 
 
 ```python
