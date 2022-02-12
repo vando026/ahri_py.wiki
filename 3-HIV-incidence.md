@@ -60,123 +60,8 @@ The `nsim`, `verbose` and `mcores` instance attributes can be reset for subseque
 
 ```python
 inc_fem_16_49.nsim = 20
-inc_fem_16_49.inc_randpoint()
+rand_inc2 = inc_fem_16_49.inc_randpoint()
 ```
-
-
-
-
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>Year</th>
-      <th>Rate</th>
-      <th>SE</th>
-      <th>LCI</th>
-      <th>UCI</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>2010</td>
-      <td>0.023691</td>
-      <td>0.005064</td>
-      <td>0.013766</td>
-      <td>0.033616</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>2011</td>
-      <td>0.032591</td>
-      <td>0.003551</td>
-      <td>0.025631</td>
-      <td>0.039551</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>2012</td>
-      <td>0.053326</td>
-      <td>0.004403</td>
-      <td>0.034007</td>
-      <td>0.072645</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>2013</td>
-      <td>0.050626</td>
-      <td>0.004030</td>
-      <td>0.032942</td>
-      <td>0.068310</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>2014</td>
-      <td>0.064808</td>
-      <td>0.004415</td>
-      <td>0.056154</td>
-      <td>0.073462</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>2015</td>
-      <td>0.040061</td>
-      <td>0.003448</td>
-      <td>0.024931</td>
-      <td>0.055191</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>2016</td>
-      <td>0.031841</td>
-      <td>0.003075</td>
-      <td>0.025814</td>
-      <td>0.037868</td>
-    </tr>
-    <tr>
-      <th>7</th>
-      <td>2017</td>
-      <td>0.034817</td>
-      <td>0.003352</td>
-      <td>0.028247</td>
-      <td>0.041388</td>
-    </tr>
-    <tr>
-      <th>8</th>
-      <td>2018</td>
-      <td>0.021775</td>
-      <td>0.003083</td>
-      <td>0.008247</td>
-      <td>0.035303</td>
-    </tr>
-    <tr>
-      <th>9</th>
-      <td>2019</td>
-      <td>0.019132</td>
-      <td>0.006192</td>
-      <td>0.006995</td>
-      <td>0.031268</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
-
 
 The class makes a number of attributes available. These can be seen with
 
@@ -217,7 +102,7 @@ dir(inc_fem_16_49)[27:]
 
 `hdat` is the HIV test data; `edat` is the episodes dataset; `rtdat` is the repeat testers dataset; and `pop_n` are the weights used for adjusting the HIV incidence by age. 
 
-Compared with its `R` [counterpart](https://github.com/vando026/ahri/wiki/5A-HIV-functions#crude-incidence), this python library is optimized for the incidence rate calculations. For example, for ~11,000 female repeat-testers aged 15--49 years between 2015 and 2019, the time taken for 300 simulations on my Dell laptop with 12 cores is less than 1.5 seconds. 
+Compared with its `R` [counterpart](https://github.com/vando026/ahri/wiki/5A-HIV-functions#crude-incidence), this python library is optimized for the incidence rate calculations. For example, for ~11,000 female repeat-testers aged 15--49 years between 2015 and 2019, the time taken for 300 simulations on my Dell laptop with 12 cores is less than 1.5 seconds.
 
 
 ```python
