@@ -1,6 +1,6 @@
-The`CalcInc` class computes the annual HIV incidence rates in the HIV incidence rate in the AHRI surviellance area. Because of interval censoring, a seroconversion date has to be imputed between the latest HIV-negative test date and earliest HIV-positive test date. There are two methods for doing this, which does mid-point imputation or single random-point imputation. The former strategy is not recommended. For the latter methods, the seroconversion date is drawn from a uniform distribution bounded by these two dates. Further details can be found [here](https://academic.oup.com/ije/article/47/1/236/4079903}). 
+The`CalcInc` class computes the annual HIV incidence rates in the AHRI surviellance area. Because of interval censoring, a seroconversion event has to be imputed between the latest HIV-negative and earliest HIV-positive test dates. The class provides two methods for this: mid-point imputation or single random-point imputation. The former strategy is not recommended. For the latter method, the seroconversion date is drawn from a uniform distribution bounded by the censoring interval. Further details can be found [here](https://academic.oup.com/ije/article/47/1/236/4079903}). 
 
-Since the single random-point nethod is a probabilistic imputation strategy, a dataset has to be created, a date imputed for each censored interval, the data right-censored at the imputed date or latest HIV-negative date, and the person-time incidence rate calculated. To get the uncertainty of the estimates, this procedure should be repeated many times. Thus, this process is computationally expensive. The goal of this library is to mainly speed up the computation.  
+Since the single random-point nethod is a probabilistic imputation strategy, a dataset has to be created, a date imputed for each censored interval, the data right-censored at the imputed date or latest HIV-negative date, and the person-time incidence rate calculated. To get the uncertainty of the estimates, this procedure should be repeated many times. Thus, the procedure is computationally expensive and the goal of this library is to speed up the computation.  
 
 The calculations are based on the approach described in the [R package epitools](http://127.0.0.1:16661/library/epitools/html/ageadjust.direct.html).
 
@@ -29,7 +29,7 @@ Methods
 
 Example
 
-In the example below, I estimate the age adjusted incidence rate for females aged 16 to 49 using both imputation methods. To parallelize the calculations, I set the cores to 8 (this value is automatically calculated for you if you don't set it). For the single random-point method, the incidence rate will be computed from 10 imputed datasets. Only one dataset is used for the midpoint method (since this imputation strategy is  deterministic.) If the `verbose` argument is set to True, a progress bar is shown. An `inc_fem_16_49` method is created.
+In the example below, I estimate the age adjusted incidence rate for females aged 16 to 49 using both imputation methods. To parallelize the calculations, I set the cores to 8 (this value is automatically calculated for you if you don't set it). For the single random-point method, the incidence rate is computed from 10 imputed datasets. Only one dataset is used for the midpoint method (since this imputation strategy is  deterministic.) If the `verbose` argument is set to True, a progress bar is shown. An `inc_fem_16_49` method is created.
 
 
 ```python
@@ -50,15 +50,12 @@ inc_fem_16_49 = CalcInc(args_fem)
 mid_inc = inc_fem_16_49.inc_midpoint()
 ```
 
-    Loading AHRI module
-
-
 
 ```python
 rand_inc = inc_fem_16_49.inc_randpoint()
 ```
 
-The `nsim`, `verbose` and `mcores` instance attributes can be reset.  
+The `nsim`, `verbose` and `mcores` instance attributes can be reset for subsequent runs.  
 
 
 ```python
