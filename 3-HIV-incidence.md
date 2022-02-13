@@ -136,7 +136,7 @@ dir(inc_fem_16_49)[27:]
 
 ## Profiling
 
-The time profiles are on my Dell laptop with 12 cores for ~11,300 female repeat-testers (aged 15--49 years) between 2015 and 2019. Using the `getIncidence` function from the [ahri R library](https://github.com/vando026/ahri/wiki/5B-HIV-functions#putting-it-all-together), the time taken for 300 imputed datasets is ~4.5 minutes. Using the `inc_randpoint` method, the time taken is 9 seconds. 
+The time profiles are on my Dell laptop with 12 cores for ~11,300 female repeat-testers (aged 15--49 years) between 2005 and 2019. Using the `getIncidence` function from the [ahri R library](https://github.com/vando026/ahri/wiki/5B-HIV-functions#putting-it-all-together), the time taken for 300 imputed datasets is ~4.5 minutes. Using the `inc_randpoint` method, the time taken is 9 seconds. 
 
 
 ```python
