@@ -202,3 +202,23 @@ print(rtdat_young.shape)
 
     (5084, 6)
 
+
+
+```python
+import pkg_resources
+vs = pkg_resources.get_distribution("ahri").version
+
+f"This vignette was compiled with ahri version {vs}"
+```
+
+
+
+
+    'This vignette was compiled with ahri version 0.0.3'
+
+
+
+
+```python
+
+```

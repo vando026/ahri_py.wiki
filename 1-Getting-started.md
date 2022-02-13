@@ -197,3 +197,23 @@ verbose : bool : Show the progress bar.
 </pre> 
 
 We have described the root argument. In the next vignettes, I describe usage of `SetArgs` in greater detail. 
+
+
+```python
+import pkg_resources
+vs = pkg_resources.get_distribution("ahri").version
+
+f"This vignette was compiled with ahri version {vs}"
+```
+
+
+
+
+    'This vignette was compiled with ahri version 0.0.3'
+
+
+
+
+```python
+
+```

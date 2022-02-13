@@ -181,5 +181,15 @@ inc_fem2.rtdat.shape[0]
 
 
 ```python
+import pkg_resources
+vs = pkg_resources.get_distribution("ahri").version
 
+f"This vignette was compiled with ahri version {vs}"
 ```
+
+
+
+
+    'This vignette was compiled with ahri version 0.0.3'
+
+
