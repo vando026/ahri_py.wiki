@@ -55,13 +55,47 @@ mid_inc = inc_fem_16_49.inc_midpoint()
 rand_inc = inc_fem_16_49.inc_randpoint()
 ```
 
-The `nsim`, `verbose` and `mcores` instance attributes can be reset for subsequent runs.  
+The `nsim`, `verbose` and `mcores` instance attributes can be reset for subsequent runs.  Below, I do the incidence calculations using 20 instead of 10 imputed datasets.
 
 
 ```python
 inc_fem_16_49.nsim = 20
 rand_inc2 = inc_fem_16_49.inc_randpoint()
 ```
+
+## Age adjustment
+
+The age adjustment is done according to the `agecat` instance attribute. By default, the bins are 5 years. 
+
+
+```python
+inc_fem_16_49.args.agecat
+```
+
+
+
+
+    array([16, 21, 26, 31, 36, 41, 46, 51])
+
+
+
+The default age bins can be reset with user provided bins. You have to create a new instance from `SetArgs`. 
+
+
+```python
+args_fem.agecat = [16, 25, 35]
+inc_fem_16_49_2 = CalcInc(args_fem)
+inc_fem_16_49_2.args.agecat
+```
+
+
+
+
+    [16, 25, 35]
+
+
+
+## Attributes
 
 The class makes a number of attributes available. These can be seen with
 
