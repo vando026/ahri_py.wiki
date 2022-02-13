@@ -29,7 +29,7 @@ Methods
 
 Example
 
-In the example below, I estimate the age adjusted incidence rate for females aged 16 to 49 using both imputation methods. To parallelize the calculations, I set the cores to 8 (this value is automatically calculated for you if you don't set it). For the single random-point method, the incidence rate is computed from 10 imputed datasets. Only one dataset is used for the midpoint method (since this imputation strategy is  deterministic.) If the `verbose` argument is set to True, a progress bar is shown. An `inc_fem_16_49` method is created.
+In the example below, I estimate the age adjusted incidence rate for females aged 16 to 49 using both imputation methods. To parallelize the calculations, I set the cores to 8 (this value is automatically calculated for you if you don't set it). For the single random-point method, the incidence rate is computed from 10 imputed datasets. Only one dataset is used for the midpoint method (since this imputation strategy is  deterministic.) If the `verbose` argument is set to True, a progress bar is shown. An `inc_fem_16_49` instance is created, from which the two imputation methods are called.
 
 
 ```python
@@ -46,16 +46,15 @@ args_fem = SetArgs(
     verbose = False
 )
 
+# create instance
 inc_fem_16_49 = CalcInc(args_fem)
+# run midpoint imputation once
 mid_inc = inc_fem_16_49.inc_midpoint()
-```
-
-
-```python
+# run random point imputation
 rand_inc = inc_fem_16_49.inc_randpoint()
 ```
 
-The `nsim`, `verbose` and `mcores` instance attributes can be reset for subsequent runs.  Below, I do the incidence calculations using 20 instead of 10 imputed datasets.
+The `nsim`, `verbose` and `mcores` instance attributes can be reset for subsequent runs.  Below, I do the incidence calculations using 20 instead of 10 imputed datasets. You don't need to recreate the instance.
 
 
 ```python
@@ -79,7 +78,7 @@ inc_fem_16_49.args.agecat
 
 
 
-The default age bins can be reset with user provided bins. You have to create a new instance from `SetArgs`. 
+The default age bins can be reset with user provided bins. You have to create a new instance from `SetArgs` since the population weights have to be recalculated from the data using the new bins. 
 
 
 ```python
@@ -121,7 +120,6 @@ dir(inc_fem_16_49)[27:]
      'idat',
      'inc_midpoint',
      'inc_randpoint',
-     'nsim',
      'pip_dta',
      'pop_n',
      'rtdat',
@@ -138,22 +136,50 @@ dir(inc_fem_16_49)[27:]
 
 ## Profiling
 
-The time profiles are on my Dell laptop with 12 cores for ~11,000 female repeat-testers (aged 15--49 years) between 2015 and 2019. Using the `getIncidence` function from the [ahri R library](https://github.com/vando026/ahri/wiki/5B-HIV-functions#putting-it-all-together), the time taken for 300 imputed datasets is ~4.5 minutes. Using the `inc_randpoint` method, the time taken is less than 1.5 seconds. 
+The time profiles are on my Dell laptop with 12 cores for ~11,300 female repeat-testers (aged 15--49 years) between 2015 and 2019. Using the `getIncidence` function from the [ahri R library](https://github.com/vando026/ahri/wiki/5B-HIV-functions#putting-it-all-together), the time taken for 300 imputed datasets is ~4.5 minutes. Using the `inc_randpoint` method, the time taken is 9 seconds. 
 
 
 ```python
-args_fem = SetArgs(
+args_fem2 = SetArgs(
     root = '/home/alain/Seafile/AHRI_Data/2020',
     years = np.arange(2005, 2020),
     age = {"Fem": [16, 49]},
     mcores = 12,
     nsim = 300, 
-    verbose = True
+    verbose = False
 )
 
-inc_fem = CalcInc(args_fem)
-%timeit -n 1 -r 3 inc_fem_16_49.inc_randpoint()
+# create the instance
+inc_fem2 = CalcInc(args_fem2)
+
+# show # of repeat testers
+inc_fem2.rtdat.shape[0]
+
 ```
 
-    1.42 s ± 184 ms per loop (mean ± std. dev. of 3 runs, 1 loop each)
 
+
+
+    11315
+
+
+
+
+```python
+%timeit -n 1 -r 3 -o inc_fem2.inc_randpoint()
+```
+
+    8.66 s ± 610 ms per loop (mean ± std. dev. of 3 runs, 1 loop each)
+
+
+
+
+
+    <TimeitResult : 8.66 s ± 610 ms per loop (mean ± std. dev. of 3 runs, 1 loop each)>
+
+
+
+
+```python
+
+```
