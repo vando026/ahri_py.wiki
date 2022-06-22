@@ -1,95 +1,86 @@
-# The DataProc class: read and write methods
+# The DataProc class
 
-The `DataProc` class provides methods to read in the standard AHRI .dta files (these are Stata files). It takes a single argument, which is an instance from the `SetArgs` class.
+The `DataProc` class provides various methods for reading, writing, and transforming the AHRI datasets. In this vignette, I will use the demo datasets that ship with this package, which makes it easier to follow if you do not yet have access to the AHRI datasets. (Note that if you have the standard AHRI datasets, you do not need to use the `path_*` update methods. The `ahri` library takes care of that for you.)
 
-Class
-<pre>
-DataProc(args = SetArgs())
-</pre>
+The `DataProc` class provides several methods for subsetting the AHRI datasets according to the year, age, and sex arguments passed to `SetArgs`. This is used to standardize the subsetting of datsets across the instance methods. The subsetting is done using the `set_data` method. 
 
-Parameter
-<pre>
-args : obj : A SetArgs instance.
-</pre>
+In the example below, for the demo data, we select observations from 2010 to 2015, and for men and women aged 15  to 24 years. In addition, observations from the TasP areas are dropped using the `drop_tasp` argument, which is the default.  In 2017, TasP areas to the North of the PIP surveillance area were added to the standard release datasets. No-one has systematically studied the demographic and health differences between the Southern (ACDIS) and Northern (TasP) surveillance areas. I therefore think it is safe to drop these Northern areas if your analysis includes data prior to 2017. 
 
-
-Methods
-
-<pre>
-hiv_dta()
-
-   Parameters: None
-
-epi_dta(addvars = None)
-
-   Parameters:
-        addvars: list : Add variables to the subset of variables selected from the .dta dataset.
-
-pip_dta()
-
-    Parameters: None
-
-get_hiv()
-    Parameters: None
-    
-get_epi()
-    Parameters: None
-    
-get_pip()
-    Parameters: None
-    
-set_hiv(dat = None)
-
-    Parameters:
-        dat  : df : pandas dataframe. If None, get_hiv() is called. 
-  
-set_epi(dat = None)
-
-    Parameters:
-        dat  : df : pandas dataframe. If None, get_epi() is called.   
-
-set_data(dat)
-
-    Parameters:
-        dat  : df : a pandas dataframe.
-
-get_repeat_testers(dat = None)
-
-    Parameters:
-        dat  : df : pandas dataframe from either get_hiv or set_hiv.
- 
-</pre>
-Example
 
 
 ```python
+# Create an instance to read the demo files
+import os
+import pkg_resources
 from ahri.args import SetArgs
 from ahri.dataproc import DataProc
-args2020 = SetArgs(root = '/home/alain/Seafile/AHRI_Data/2020')
-data2020 = DataProc(args2020)
+demo_path = pkg_resources.get_distribution("ahri").module_path
+demo_path = os.path.join(demo_path, "ahri/data")
+demo = SetArgs(demo_path, 
+    years = [y for y in range(2010, 2016)], 
+    age = {"Fem": [15, 24], "Mal": [15, 24]},
+    drop_tasp = True)
+demo.path_hiv_dta("RD05-99_ACDIS_HIV_Sample.dta")
+demo.path_bst_dta("RD01-03_ACDIS_BS_Sample.dta")
+demo.path_epi_dta("SurveillanceEpisodes_Sample.dta")
+demo.path_wgh_dta("RD03-99_ACDIS_WGH_Sample.dta")
+demo.path_mgh_dta("RD04-99_ACDIS_MGH_Sample.dta")
+demo.show_dta()
 ```
 
-## The DataProc.hiv_dta method
+    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD05-99_ACDIS_HIV_Sample.dta
+    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/SurveillanceEpisodes_Sample.dta
+    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD01-03_ACDIS_BS_Sample.dta
+    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD04-99_ACDIS_MGH_Sample.dta
+    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD03-99_ACDIS_WGH_Sample.dta
+
+
+Once you have set the paths and arguments, you can create an instance using the `DataProc` class.
+
+
+```python
+data = DataProc(demo)
+```
+
+## Read and write methods
+
+You can use the `*_dta` methods to read in the standard AHRI .dta files (these are Stata files). It takes a single argument, which is an instance from the `SetArgs` class. You have to read the .dta datasets and write them to .pkl files only once. The .pkl file paths can be shown with the `show_pkl` method. 
+
+
+```python
+demo.show_pkl()
+```
+
+    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/ACDIS_HIV_All.pkl
+    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/SurveillanceEpisodes.pkl
+    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/ACDIS_BoundedStructures.pkl
+    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/ACDIS_MGH_ALL.pkl
+    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/ACDIS_WGH_ALL.pkl
+
+
+###  The DataProc.hiv_dta method
 The `hiv_dta` method reads in the `RD05-99 ACDIS HIV All.dta` dataset, writes it to a .pkl file, and prints this path when done. 
 
 
 ```python
-hdat = data2020.hiv_dta()
+hdat = data.hiv_dta()
 ```
 
-    File saved to /home/alain/Seafile/AHRI_Data/2020/python/ACDIS_HIV_All.pkl
+    File saved to /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/ACDIS_HIV_All.pkl
     
 
 
-## The DataProc.epi_dta method
+### The DataProc.epi_dta method
 The `epi_dta` reads the large `SurveillanceEpisodes.dta` dataset. This dataset is large, approx. ~6 million rows and takes around 34 seconds to read on my system.  
 
 
 ```python
-edat = data2020.epi_dta(addvars = None)
+edat = data.epi_dta(addvars = None)
 ```
 
     Reading data, this may take time...
+    File saved to /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/SurveillanceEpisodes.pkl
+    
 
 
 The `SurveillanceEpisodes.dta` dataset is a bit overwhelming, so by default the `epi_dta`
@@ -99,19 +90,23 @@ in adding the employment variables, then do:
 
 
 ```python
-# code not run
-# data2020.epi_dta(addvars=["CurrentEmployment", "EmploymentType"])
+edat = data.epi_dta(addvars=["CurrentEmployment", "EmploymentType"])
 ```
 
-## The DataProc.pip_dta method
-We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the `pip_dta` method.  The method returns a dataframe of the Bounded Structure ID (BSIntID) and area of the BSIntID. 
+    Reading data, this may take time...
+    File saved to /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/SurveillanceEpisodes.pkl
+    
+
+
+### The DataProc.bst_dta method
+We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the `bst_dta` method.  The method returns a dataframe of the Bounded Structure ID (BSIntID) and area of the BSIntID. 
 
 
 ```python
-pdat = data2020.pip_dta()
+pdat = data.bst_dta()
 ```
 
-    File saved to /home/alain/Seafile/AHRI_Data/2020/python/ACDIS_PIP.pkl
+    File saved to /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/ACDIS_BoundedStructures.pkl
     
 
 
@@ -123,54 +118,29 @@ If they exist, the .pkl files can be quickly loaded into memory using the `get_h
 
 
 ```python
-hdat = data2020.get_hiv()
-edat = data2020.get_epi()
+hdat = data.get_hiv()
+edat = data.get_epi()
 ```
 
 ## Set data methods
-The `DataProc` class provides several methods for subsetting the AHRI datasets according to the year, age, and sex arguments passed to `SetArgs`. This is used to standardize the subsetting of datsets across the instance methods. The subsetting is done using the `set_data` method. 
 
 
-Function
-<pre>
-set_data(dat)
-</pre>
-
-Parameter
-<pre>
-dat : df : A pandas datasframe which is subset according to a SetArgs instance.
-</pre>
-
-In the example below, for the 2020 release data, we select observations from 2010 to 2015, and for young men and women aged 15  to 24 years. In addition, observations from the TasP areas are dropped using the `drop_tasp` argument, which is the default.  In 2017, TasP areas to the North of the PIP surveillance area were added to the standard release datasets. No-one has systematically studied the demographic and health differences between the Southern (ACDIS) and Northern (TasP) surveillance areas. I therefore think it is safe to drop these Northern areas if your analysis includes data prior to 2017. 
-
-
-```python
-from ahri.args import SetArgs
-from ahri.dataproc import DataProc
-args_young = SetArgs(
-    root = '/home/alain/Seafile/AHRI_Data/2020',
-    years = [y for y in range(2010, 2016)], 
-    age = {"Fem": [15, 24], "Mal": [15, 24]},
-    drop_tasp = True)
-dat_young = DataProc(args_young)
-```
-
-## The DataProc.set_hiv method
+### The DataProc.set_hiv method
 
 The `set_hiv` method is used to subset the HIV data according to the attributes of the `SetArgs` instance. Using the `dat_young` instance from above:
 
 
 ```python
-hdat = dat_young.get_hiv()
-sdat = dat_young.set_hiv()
+hdat = data.get_hiv()
+sdat = data.set_hiv()
 # Shows data for all HIV testers
 print(hdat.shape)
 # Shows data only for men and women aged 15-24 years
 print(sdat.shape)
 ```
 
-    (185243, 9)
-    (21953, 9)
+    (14, 9)
+    (1, 9)
 
 
 ## The DataProc.set_epi method
@@ -179,16 +149,16 @@ The `set_epi` method is used to subset the Surveillance data according to the at
 
 
 ```python
-edat = dat_young.get_epi()
-esdat = dat_young.set_epi()
+edat = data.get_epi()
+esdat = data.set_epi()
 # Shows data for all HIV testers
 print(edat.shape)
 # Shows data only for men and women aged 15-24 years
 print(esdat.shape)
 ```
 
-    (6399800, 16)
-    (492192, 16)
+    (313, 10)
+    (21, 10)
 
 
 ## The DataProc.get_repeat_testers method
@@ -196,11 +166,11 @@ This method creates a datasets of HIV repeat testers, who have a first HIV negat
 
 
 ```python
-rtdat_young = dat_young.get_repeat_testers(sdat)
-print(rtdat_young.shape)
+rtdat = data.get_repeat_testers(sdat)
+print(rtdat.shape)
 ```
 
-    (5084, 6)
+    (0, 6)
 
 
 
@@ -217,8 +187,3 @@ f"This vignette was compiled with ahri version {vs}"
     'This vignette was compiled with ahri version 0.0.3'
 
 
-
-
-```python
-
-```
