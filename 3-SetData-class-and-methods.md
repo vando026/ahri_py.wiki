@@ -21,6 +21,7 @@ demo.path_epi_dta("SurveillanceEpisodes_Sample.dta")
 print("")
 ```
 
+    Loading AHRI module
     
 
 
@@ -43,10 +44,26 @@ Once you have set the arguments, you supply the instance (`demo_args`) as an arg
 ```python
 dat = SetData(demo)
 # print out the hiv dataset
-# dat.hiv_data
+dat.hiv_data[0:5]
 # print out the repeat tester dataset
 # dat.repeat_tester_data
 ```
+
+
+
+
+    array([[795, 17843.0, Timestamp('2015-11-16 00:00:00'), 'Positive', 1,
+            31, NaT, Timestamp('2015-11-16 00:00:00'), 2015, 1984],
+           [795, 17843.0, Timestamp('2017-09-16 00:00:00'), 'Positive', 1,
+            33, NaT, Timestamp('2017-09-16 00:00:00'), 2017, 1984],
+           [800, 17843.0, Timestamp('2016-11-16 00:00:00'), 'Negative', 1,
+            23, Timestamp('2016-11-16 00:00:00'), NaT, 2016, 1993],
+           [1356, 6496.0, Timestamp('2005-05-11 00:00:00'), 'Negative', 0,
+            21, Timestamp('2005-05-11 00:00:00'), NaT, 2005, 1984],
+           [1356, nan, Timestamp('2011-05-04 00:00:00'), 'Positive', 0, 27,
+            NaT, Timestamp('2011-05-04 00:00:00'), 2011, 1984]], dtype=object)
+
+
 
 
 ```python
