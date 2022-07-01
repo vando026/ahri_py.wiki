@@ -15,26 +15,9 @@ demo_root = pkg_resources.get_distribution("ahri").module_path
 # show the paths and file names
 print(demo_root)
 demo_path = os.path.join(demo_root, "ahri/data")
-os.listdir(demo_path)
 ```
 
-    Loading AHRI module
     /home/alain/Seafile/Programs/Python/library/ahri_dev/src
-
-
-
-
-
-    ['RD05-99_ACDIS_HIV_Sample.dta',
-     'ACDIS_BoundedStructures.pkl',
-     'RD03-99_ACDIS_WGH_Sample.dta',
-     'rtdat.pkl',
-     'SurveillanceEpisodes_Sample.dta',
-     'SurveillanceEpisodes.pkl',
-     'ACDIS_HIV_All.pkl',
-     'RD04-99_ACDIS_MGH_Sample.dta',
-     'RD01-03_ACDIS_BS_Sample.dta']
-
 
 
 Given this root path, I create a new instance from the `SetArgs` class. I also update the datafile names using the `path_*` methods from the `DataProc` class. This update has to be done because the demo datasets have different names from the standard AHRI datasets. I use the `show_dta_paths` to print out the root path and file names (useful for debugging). 
@@ -70,81 +53,10 @@ demo = DataProc(demo_args)
 demo.proc_hiv_dta()
 demo.proc_epi_dta()
 demo.proc_bst_dta()
+print("")
 ```
 
-
-
-
-<div>
-<style scoped>
-    .dataframe tbody tr th:only-of-type {
-        vertical-align: middle;
-    }
-
-    .dataframe tbody tr th {
-        vertical-align: top;
-    }
-
-    .dataframe thead th {
-        text-align: right;
-    }
-</style>
-<table border="1" class="dataframe">
-  <thead>
-    <tr style="text-align: right;">
-      <th></th>
-      <th>BSIntID</th>
-      <th>PIPSA</th>
-      <th>IsUrbanOrRural</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <th>0</th>
-      <td>616</td>
-      <td>Northern PIPSA</td>
-      <td>Rural</td>
-    </tr>
-    <tr>
-      <th>1</th>
-      <td>3455</td>
-      <td>Southern PIPSA</td>
-      <td>Peri-Urban</td>
-    </tr>
-    <tr>
-      <th>2</th>
-      <td>6496</td>
-      <td>Southern PIPSA</td>
-      <td>Rural</td>
-    </tr>
-    <tr>
-      <th>3</th>
-      <td>9305</td>
-      <td>Southern PIPSA</td>
-      <td>Peri-Urban</td>
-    </tr>
-    <tr>
-      <th>4</th>
-      <td>15588</td>
-      <td>Southern PIPSA</td>
-      <td>Peri-Urban</td>
-    </tr>
-    <tr>
-      <th>5</th>
-      <td>16563</td>
-      <td>Southern PIPSA</td>
-      <td>Rural</td>
-    </tr>
-    <tr>
-      <th>6</th>
-      <td>17843</td>
-      <td>Southern PIPSA</td>
-      <td>Rural</td>
-    </tr>
-  </tbody>
-</table>
-</div>
-
+    
 
 
 ## The proc_* methods
@@ -153,7 +65,12 @@ The `proc_*` methods need  only to be run once for conversion to .pkl files. Bel
 
 
 ###  The DataProc.proc_hiv_dta method
-The `hiv_dta` method reads in the `RD05-99 ACDIS HIV All.dta` dataset, writes it to a .pkl file, and prints this path when done if `SetArgs.verbose` is True. 
+The `hiv_dta` method reads in the `RD05-99 ACDIS HIV All.dta` dataset, writes it to a .pkl file, and prints this path when done if `SetArgs.verbose` is True. If you don't want to write the .pkl file and want to just load it to memory instead, you can do:
+
+
+```python
+hdat = demo.proc_hiv_dta(write_pkl = False)
+```
 
 ### The DataProc.proc_epi_dta method
 The `epi_dta` reads the large `SurveillanceEpisodes.dta` dataset. This dataset is large, approx. ~6 million rows and takes around 34 seconds to read on my system.  
@@ -170,7 +87,7 @@ in adding the employment variables, then do:
 
 
 ```python
-epi_data = demo.proc_epi_dta(addvars=["CurrentEmployment", "EmploymentType"])
+epi_data = demo.proc_epi_dta(addvars=["CurrentEmployment", "EmploymentType"], write_pkl = False)
 ```
 
 ### The DataProc.bst_dta method
@@ -180,10 +97,6 @@ We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the
 ```python
 pdat = demo.proc_bst_dta()
 ```
-
-    File saved to /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/ACDIS_BoundedStructures.pkl
-    
-
 
 
 ```python
