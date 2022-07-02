@@ -79,33 +79,37 @@ can change from year to year.)
 
 ## Set the file paths
 
-Once you have dowloaded the standard datasets, you need to declare a path to the datasets. Since the datasets are in a Stata (.dta) format, you also need to convert them into a python format (.pkl). The `proc_*` methods are used to read the HIV, Surveillance Episodes, and Bounded Structures .dta datasets to their corresponding .pkl files in the root folder. **You only need to do this step once.** 
+Once you have dowloaded the standard datasets, you need to declare a path to the datasets. You will use the `SetArgs` class to do this, which is described in greater detail throughout the vignettes.  The `verbose` argument tells `python` not to print out messages etc. 
 
 
 ```python
-from ahri.args import SetArgs, SetFiles
-from ahri.dataproc import DataProc
+from ahri.args import SetArgs
 # set the path to the 2020 AHRI datasets
-path2020 = SetArgs(root = '/home/alain/Seafile/AHRI_Data/2020', 
+args2020 = SetArgs(root = '/home/alain/Seafile/AHRI_Data/2020', 
     verbose = False)
+
+```
+
+Since the datasets are in a Stata (.dta) format, you also need to convert them into a python format (.pkl). You will use the `DataProc` class to do this, which takes the `SetArgs` instance (`args2020`) as an argument. The `proc_*` methods are used to read the HIV, Surveillance Episodes, and Bounded Structures .dta datasets to their corresponding .pkl files in the root folder. **You only need to do this step once.** 
+
+
+```python
+from ahri.dataproc import DataProc
 # create an instance for the 2020 data
-data2020 = DataProc(path2020)
+data2020 = DataProc(args2020)
 # write the .dta files to .pkl format
 hiv_data = data2020.proc_hiv_dta()
 epi_data = data2020.proc_epi_dta()
 bst_data = data2020.proc_bst_dta()
-print("")
 ```
-
-    
-
 
 ### Changing to a different release year
 If you want to set the paths to the 2019 datasets (for example), you should make a new instance using the same approach.
 
 
 ```python
-data2019 = SetFiles(root = '/home/alain/Seafile/AHRI_Data/2019')
+args2019 = SetArgs(root = '/home/alain/Seafile/AHRI_Data/2019')
+data2019 = DataProc(args2019)
 ```
 
 ## Quick start HIV incidence calculations

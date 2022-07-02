@@ -2,16 +2,13 @@
 
 The `DataProc` class works with the `SetArgs` class to read in the standard AHRI .dta datasets and write them to the corresponding .pkl files. 
 
-The `SetArgs` class has lots of functionality, which I describe in the next vignettes, but for now I describe the methods relevant to the `DataProc` class. 
 
 ### Demo datasets
-For this vignette, I will use the demo datasets that ship with this module. The demo datasets are in the `data` folder of the installed package. You can find this path and the names like so:
+The `SetArgs` class has been designed to simplify reading in the standard AHRI datasets. However, if you don't yet have the standard datasets, there are demo datasets that ship with the `ahri` module. The demo datasets are a good use case to show some of the `SetArgs` functionality. After installing the `ahri` module, you can find this path and the names of the demo datasets like so:
 
 
 ```python
 import pkg_resources
-from tabulate import tabulate
-import ahri
 demo_root = pkg_resources.resource_filename('ahri', 'data/')
 print(demo_root)
 ```
@@ -19,14 +16,18 @@ print(demo_root)
     /home/alain/miniconda3/envs/ahri_dev/lib/python3.8/site-packages/ahri/data/
 
 
-Given this root path, I create a new instance from the `SetArgs` class. I also update the datafile names using the `path_*` methods from the `DataProc` class. This update has to be done because the demo datasets have different names from the standard AHRI datasets. I use the `show_dta_paths` to print out the root path and file names (useful for debugging). 
+Now we have to tell `SetArgs` where the demo datasets are. We do this by creating a new instance using the root argument. 
 
 
 ```python
-from ahri.args import SetFiles, SetArgs
-# create instance
-demo_args = SetArgs(demo_path, verbose = False) 
-# Update to the demo file names
+from ahri.args import SetArgs
+demo_args = SetArgs(demo_root, verbose = False) 
+```
+
+The `SetArgs` class also provides the `update_*_dta` methods to update the dataset names. This update has to be done because the demo datasets names are different than the standard AHRI dataset names. I use the `show_dta_paths` to print out the root path and file names (useful for debugging). 
+
+
+```python
 demo_args.path_hiv_dta("RD05-99_ACDIS_HIV_Sample.dta")
 demo_args.path_bst_dta("RD01-03_ACDIS_BS_Sample.dta")
 demo_args.path_epi_dta("SurveillanceEpisodes_Sample.dta")
@@ -42,12 +43,11 @@ demo_args.show_dta_paths()
     /home/alain/miniconda3/envs/ahri_dev/lib/python3.8/site-packages/ahri/data/RD03-99 ACDIS WGH ALL.dta
 
 
-We are now ready to read the .dta files and write them to .pkl format using the `proc_*` methods from the `DataProc` class. 
+We are now ready to read the .dta files and write them to .pkl format. First, we pass the `SetArgs` instance as an argument to the `DataProc` class. We then create a `DataProc` instance and use the `proc_*` methods to read the .dta files and write the .pkl files. 
 
 
 ```python
 from ahri.dataproc import DataProc
-# write the .dta files to .pkl format
 demo = DataProc(demo_args)
 demo.proc_hiv_dta()
 demo.proc_epi_dta()
@@ -58,9 +58,9 @@ print("")
     
 
 
-## The proc_* methods
+## The proc_*_dta methods
 
-The `proc_*` methods need  only to be run once for conversion to .pkl files. Below is quick summary of their features. 
+The `proc_*_dta` methods need  only to be run once for conversion to .pkl files. Below is quick summary of their features. 
 
 
 ###  The DataProc.proc_hiv_dta method
@@ -69,6 +69,7 @@ The `proc_hiv_dta` method reads in the `RD05-99 ACDIS HIV All.dta` dataset, writ
 
 ```python
 hdat = demo.proc_hiv_dta(write_pkl = False)
+from tabulate import tabulate
 print(tabulate(hdat.head(), headers = 'keys', tablefmt = 'github'))
 ```
 
