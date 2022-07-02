@@ -77,93 +77,28 @@ So folder 2020 holds the datasets from the 2020 release year. Please make sure y
 putting the datasets in the proper release year folder. (Note that the dataset names
 can change from year to year.)
 
-## The SetArgs class
+## Set the file paths
 
-Once you have the standard AHRI datasets, the first thing to do is set the root path to these datasets using the `SetArgs` class, which is required. To get started, we create an instance of the `SetArgs` class with a root argument. In the example, below I set the root to the 2020 release datasets. The `SetArgs` automatically creates the relevant file paths to the .dta datasets, provided that your root argument is correct. 
+Once you have dowloaded the standard datasets, you need to declare a path to the datasets. Since the datasets are in a Stata (.dta) format, you also need to convert them into a python format (.pkl). The `proc_*` methods are used to read the HIV, Surveillance Episodes, and Bounded Structures .dta datasets to their corresponding .pkl files in the root folder. **You only need to do this step once.** 
 
 
 ```python
 from ahri.args import SetArgs
-data2020 = SetArgs(root = '/home/alain/Seafile/AHRI_Data/2020')
+from ahri.dataproc import DataProc
+# set the path to the 2020 AHRI datasets
+path2020 = SetArgs(root = '/home/alain/Seafile/AHRI_Data/2020', 
+    verbose = False)
+# create an instance for the 2020 data
+data2020 = DataProc(path2020)
+# write the .dta files to .pkl format
+hiv_data = data2020.proc_hiv_dta()
+epi_data = data2020.proc_epi_dta()
+bst_data = data2020.proc_bst_dta()
+print("")
 ```
 
-    Loading AHRI module
-
-
-We can inspect the file paths to the .dta datasets using the `show_dta` method. You can inspect your own output to make sure the paths are correct. 
-
-
-```python
-data2020.show_dta()
-```
-
-    /home/alain/Seafile/AHRI_Data/2020/RD05-99 ACDIS HIV All.dta
-    /home/alain/Seafile/AHRI_Data/2020/SurveillanceEpisodes.dta
-    /home/alain/Seafile/AHRI_Data/2020/RD01-03 ACDIS BoundedStructures.dta
-    /home/alain/Seafile/AHRI_Data/2020/RD04-99 ACDIS MGH ALL.dta
-    /home/alain/Seafile/AHRI_Data/2020/RD03-99 ACDIS WGH ALL.dta
-
-
-## Demo datasets 
-
-The `ahri_py` library includes demo datasets that you can use in this quick start guide (and if you don't yet have access to the standard AHRI datasets). The demo datasets are in the `data` folder of the installed package. You can find this path and the names like so: 
-
-
-```python
-import os
-import pkg_resources
-import ahri
-demo_path = pkg_resources.get_distribution("ahri").module_path
-print(demo_path)
-os.listdir(os.path.join(demo_path, "ahri/data"))
-```
-
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src
-
-
-
-
-
-    ['RD05-99_ACDIS_HIV_Sample.dta',
-     'ACDIS_BoundedStructures.pkl',
-     'RD03-99_ACDIS_WGH_Sample.dta',
-     'rtdat.pkl',
-     'SurveillanceEpisodes_Sample.dta',
-     'SurveillanceEpisodes.pkl',
-     'ACDIS_HIV_All.pkl',
-     'RD04-99_ACDIS_MGH_Sample.dta',
-     'RD01-03_ACDIS_BS_Sample.dta']
-
-
-
-Since the root path is different from the 2020 datasets, I create a new instance from the `SetArgs` class and set the root to the sample datasets than the default names. So we have to update the names as well. I do this using the `path_*` methods:
-
-
-
-```python
-import ahri
-from ahri.args import SetFiles
-demo_path = pkg_resources.get_distribution("ahri").module_path
-demo_path = os.path.join(demo_path, "ahri/data")
-demo = SetArgs(demo_path) 
-demo.path_hiv_dta("RD05-99_ACDIS_HIV_Sample.dta")
-demo.path_bst_dta("RD01-03_ACDIS_BS_Sample.dta")
-demo.path_epi_dta("SurveillanceEpisodes_Sample.dta")
-demo.path_wgh_dta("RD03-99_ACDIS_WGH_Sample.dta")
-demo.path_mgh_dta("RD04-99_ACDIS_MGH_Sample.dta")
-
-# Inspect paths
-demo.show_dta()
-```
-
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD05-99_ACDIS_HIV_Sample.dta
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/SurveillanceEpisodes_Sample.dta
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD01-03_ACDIS_BS_Sample.dta
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD04-99_ACDIS_MGH_Sample.dta
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD03-99_ACDIS_WGH_Sample.dta
-
-
-If you want to set the paths to the 2019 datasets (for example), you should instantiate a new instance using the same approach.
+### Changing to a different release year
+If you want to set the paths to the 2019 datasets (for example), you should make a new instance using the same approach.
 
 
 ```python
@@ -171,14 +106,51 @@ data2019 = SetFiles(root = '/home/alain/Seafile/AHRI_Data/2019')
 data2019.show_dta()
 ```
 
-    /home/alain/Seafile/AHRI_Data/2019/RD05-99 ACDIS HIV All.dta
-    /home/alain/Seafile/AHRI_Data/2019/SurveillanceEpisodes.dta
-    /home/alain/Seafile/AHRI_Data/2019/RD01-03 ACDIS BoundedStructures.dta
-    /home/alain/Seafile/AHRI_Data/2019/RD04-99 ACDIS MGH ALL.dta
-    /home/alain/Seafile/AHRI_Data/2019/RD03-99 ACDIS WGH ALL.dta
+## Quick start HIV incidence calculations
+
+If you have downloaded the AHRI .dta datasets to a folder as described above, you can use the code below to calculate the HIV incidence rate for women aged 15--49 years using single random-point imputation. The classes and methods used to produce the results are discussed in greater detail in the subsequent wiki pages.  
 
 
-The next vignettes show how to write the .dta datasets to python format (.pkl) and how to use the `SetArgs` arguments and the `DataProc` class to simplify and standardize the data transformations/analyses. 
+```python
+from ahri.args import SetArgs
+from ahri.dataproc import DataProc
+from ahri.calc import CalcInc
+from tabulate import tabulate
+
+root2020 = "/home/alain/Seafile/AHRI_Data/2020/"
+dfem = SetArgs(root = root2020,
+    years = [y for y in range(2005, 2020)],
+    age = {"Fem": [15, 49]},
+    nsim = 3)
+inc = CalcInc(dfem)
+rand_inc = inc.inc_randpoint()
+print(tabulate(rand_inc, headers = 'keys', tablefmt = 'github'))
+```
+
+    |    |   Year |      Rate |         SE |        LCI |       UCI |
+    |----|--------|-----------|------------|------------|-----------|
+    |  0 |   2005 | 0.0722711 | 0.0104971  | 0.0507758  | 0.0937664 |
+    |  1 |   2006 | 0.0701188 | 0.00686671 | 0.0566531  | 0.0835846 |
+    |  2 |   2007 | 0.0814462 | 0.0186553  | 0.0219576  | 0.140935  |
+    |  3 |   2008 | 0.0821537 | 0.0133584  | 0.0468223  | 0.117485  |
+    |  4 |   2009 | 0.0920103 | 0.0198348  | 0.0333083  | 0.150712  |
+    |  5 |   2010 | 0.0885501 | 0.0100272  | 0.0683612  | 0.108739  |
+    |  6 |   2011 | 0.0830014 | 0.0112345  | 0.0579621  | 0.108041  |
+    |  7 |   2012 | 0.112112  | 0.0149978  | 0.0801031  | 0.144121  |
+    |  8 |   2013 | 0.0802745 | 0.00961717 | 0.0598246  | 0.100724  |
+    |  9 |   2014 | 0.0835403 | 0.00861613 | 0.0662219  | 0.100859  |
+    | 10 |   2015 | 0.0618275 | 0.00956732 | 0.0358404  | 0.0878147 |
+    | 11 |   2016 | 0.0446674 | 0.00542572 | 0.0324804  | 0.0568544 |
+    | 12 |   2017 | 0.0391372 | 0.00682357 | 0.0210891  | 0.0571853 |
+    | 13 |   2018 | 0.0418872 | 0.00777209 | 0.022469   | 0.0613053 |
+    | 14 |   2019 | 0.0327731 | 0.0119155  | 0.00680589 | 0.0587404 |
+
+
+## Demo datasets 
+
+The `ahri_py` library includes demo datasets that you can use (or if you don't yet have access to the standard AHRI datasets). Please see the second vignette of the wiki pages for more details.
+
+The next vignettes how to use the `SetArgs` arguments and the `SetData` class to simplify and standardize the data transformations/analyses. 
 
 
 ```python

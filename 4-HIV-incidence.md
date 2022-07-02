@@ -1,40 +1,19 @@
-The`CalcInc` class computes the annual HIV incidence rates in the AHRI surviellance area. Because of interval censoring, a seroconversion event has to be imputed between the latest HIV-negative and earliest HIV-positive test dates. The class provides two methods for this: mid-point imputation or single random-point imputation. The former method is not recommended. For the latter method, the seroconversion date is drawn from a uniform distribution bounded by the censoring interval. Further details can be found [here](https://academic.oup.com/ije/article/47/1/236/4079903}). 
+## CalcInc class
+
+The`CalcInc` class computes the annual HIV incidence rates in the AHRI surviellance area. Because of interval censoring, a seroconversion event has to be imputed between the latest HIV-negative and earliest HIV-positive test dates. The class provides two methods to do this: mid-point imputation or single random-point imputation. The former method is not recommended. For the latter method, the seroconversion date is drawn from a uniform distribution bounded by the censoring interval. Further details can be found [here](https://academic.oup.com/ije/article/47/1/236/4079903}). 
 
 Since the single random-point method is a probabilistic imputation strategy, a dataset has to be created, a date imputed for each censored interval, the data right-censored at the imputed date or latest HIV-negative date, and the person-time incidence rate calculated. To get the uncertainty of the estimates, this procedure should be repeated many times. This procedure is computationally expensive, and the goal of this library is to speed it up.  
 
 The crude and age adjusted calculations are based on the approach described in the [R package epitools](http://127.0.0.1:16661/library/epitools/html/ageadjust.direct.html).
 
-
-Class
-<pre>
-CalcInc(args = SetArgs())
-
-    Parameter
-        args : obj : An object from SetArgs().
-</pre>
-
-Methods
-
-
-    inc_midpoint(age_adjust = True)
-
-        Parameters: 
-           age_adjust : bool : Adjust the incidence rates by age. 
-
-    inc_randpoint(age_adjust = True)
-    
-        Parameters:
-           age_adjust : bool : Adjust the incidence rates by age. 
-
-
-Example
-
 In the example below, I estimate the age adjusted incidence rate for females aged 16 to 49 using both imputation methods. To parallelize the calculations, I set the cores to 8 (this value is automatically calculated for you if you don't set it). For the single random-point method, the incidence rate is computed from 10 imputed datasets. Only one dataset is used for the midpoint method (since this imputation strategy is  deterministic.) If the `verbose` argument is set to True, a progress bar is shown. An `inc_fem_16_49` instance is created, from which the two imputation methods are called.
+
 
 
 ```python
 from ahri.args import SetFiles, SetArgs
 from ahri.calc import CalcInc
+from tabulate import tabulate
 import numpy as np
 
 args_fem = SetArgs(
@@ -54,85 +33,43 @@ mid_inc = inc_fem_16_49.inc_midpoint()
 rand_inc = inc_fem_16_49.inc_randpoint()
 ```
 
-The `nsim`, `verbose` and `mcores` instance attributes can be reset for subsequent runs.  Below, I do the incidence calculations using 20 instead of 10 imputed datasets. You don't need to recreate the instance.
+
+```python
+print(tabulate(mid_inc, headers = 'keys', tablefmt = 'github'))
+```
+
+    |    |   Year |      Rate |         SE |          LCI |       UCI |
+    |----|--------|-----------|------------|--------------|-----------|
+    |  0 |   2010 | 0.0255272 | 0.00570401 |  0.000498539 | 0.0505558 |
+    |  1 |   2011 | 0.0518655 | 0.00618471 |  0.0247276   | 0.0790035 |
+    |  2 |   2012 | 0.0866021 | 0.00858274 |  0.0489419   | 0.124262  |
+    |  3 |   2013 | 0.07284   | 0.00689142 |  0.0426011   | 0.103079  |
+    |  4 |   2014 | 0.0945821 | 0.00756229 |  0.0613995   | 0.127765  |
+    |  5 |   2015 | 0.0516931 | 0.00476368 |  0.0307906   | 0.0725957 |
+    |  6 |   2016 | 0.0376087 | 0.00368542 |  0.0214374   | 0.05378   |
+    |  7 |   2017 | 0.0445894 | 0.00438615 |  0.0253434   | 0.0638354 |
+    |  8 |   2018 | 0.0294596 | 0.00431011 |  0.0105472   | 0.0483719 |
+    |  9 |   2019 | 0.0318128 | 0.0106526  | -0.0149297   | 0.0785554 |
+
 
 
 ```python
-inc_fem_16_49.nsim = 20
-rand_inc2 = inc_fem_16_49.inc_randpoint()
+print(tabulate(rand_inc, headers = 'keys', tablefmt = 'github'))
 ```
 
-## Age adjustment
+    |    |   Year |      Rate |         SE |          LCI |       UCI |
+    |----|--------|-----------|------------|--------------|-----------|
+    |  0 |   2010 | 0.0255272 | 0.00570401 |  0.000498539 | 0.0505558 |
+    |  1 |   2011 | 0.0518655 | 0.00618471 |  0.0397437   | 0.0639873 |
+    |  2 |   2012 | 0.0866021 | 0.00858274 |  0.0489419   | 0.124262  |
+    |  3 |   2013 | 0.07284   | 0.00689142 |  0.0426011   | 0.103079  |
+    |  4 |   2014 | 0.0945821 | 0.00756229 |  0.0613995   | 0.127765  |
+    |  5 |   2015 | 0.0516931 | 0.00476368 |  0.0307906   | 0.0725957 |
+    |  6 |   2016 | 0.0376087 | 0.00368542 |  0.0214374   | 0.05378   |
+    |  7 |   2017 | 0.0445894 | 0.00438615 |  0.0253434   | 0.0638354 |
+    |  8 |   2018 | 0.0294596 | 0.00431011 |  0.0210119   | 0.0379072 |
+    |  9 |   2019 | 0.0318128 | 0.0106526  | -0.0149297   | 0.0785554 |
 
-The age adjustment is done according to the `agecat` instance attribute. By default, the bins are 5 years. 
-
-
-```python
-inc_fem_16_49.args.agecat
-```
-
-
-
-
-    array([16, 21, 26, 31, 36, 41, 46, 51])
-
-
-
-The default age bins can be reset with user provided bins. You have to create a new instance from `SetArgs` since the population weights have to be recalculated from the data using the new bins. 
-
-
-```python
-args_fem.agecat = [16, 25, 35]
-inc_fem_16_49_2 = CalcInc(args_fem)
-inc_fem_16_49_2.args.agecat
-```
-
-
-
-
-    [16, 25, 35]
-
-
-
-## Attributes
-
-The class makes a number of attributes available. These can be seen with
-
-
-```python
-dir(inc_fem_16_49)[27:]
-```
-
-
-
-
-    ['args',
-     'bdat',
-     'do_rand_imp',
-     'edat',
-     'epi_dta',
-     'get_epi',
-     'get_hiv',
-     'get_pip',
-     'get_repeat_testers',
-     'hdat',
-     'hiv_dta',
-     'idat',
-     'inc_midpoint',
-     'inc_randpoint',
-     'pip_dta',
-     'pop_n',
-     'rtdat',
-     'set_data',
-     'set_epi',
-     'set_hiv',
-     'setpath',
-     'show_pkl',
-     'show_read']
-
-
-
-`hdat` is the HIV test data; `edat` is the episodes dataset; `rtdat` is the repeat testers dataset; and `pop_n` are the weights used for adjusting the HIV incidence by age. 
 
 ## Profiling
 
@@ -151,31 +88,20 @@ args_fem2 = SetArgs(
 
 # create the instance
 inc_fem2 = CalcInc(args_fem2)
-
-# show # of repeat testers
-inc_fem2.rtdat.shape[0]
-
 ```
-
-
-
-
-    11315
-
-
 
 
 ```python
 %timeit -n 1 -r 3 -o inc_fem2.inc_randpoint()
 ```
 
-    8.66 s ± 610 ms per loop (mean ± std. dev. of 3 runs, 1 loop each)
+    6.85 s ± 94 ms per loop (mean ± std. dev. of 3 runs, 1 loop each)
 
 
 
 
 
-    <TimeitResult : 8.66 s ± 610 ms per loop (mean ± std. dev. of 3 runs, 1 loop each)>
+    <TimeitResult : 6.85 s ± 94 ms per loop (mean ± std. dev. of 3 runs, 1 loop each)>
 
 
 
