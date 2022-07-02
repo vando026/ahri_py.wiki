@@ -2,7 +2,7 @@
 
 The `SetArgs` class is at the heart of the `ahri` library. This is where you set the path to your datasets, as well as supply parameters that will standardize your data transformations and tailor the specific HIV incidence rates that you need.
 
-For this vignette we will load the demo datasets that ship with this library. In the previous vignette, we saw how to use the `root` argument to set the paths to these datasets. I repeat this code for completeness. 
+For this vignette we will load the demo datasets that ship with this library. In the previous vignette, we saw how to use the `root` argument and then the `path_*` methods to set the paths to these datasets. I repeat this code for completeness. 
 
 
 
@@ -25,7 +25,7 @@ print("")
     
 
 
-Let's say that we want to keep observations only from 2008 to 2018 for men aged 15 to 54 years and women aged 15  to 49 years. In addition, we drop all observations from the TasP areas. (In 2017, TasP areas to the North of the surveillance area were added to the standard release datasets.) You supply these parameters to the `SetArgs` class like so:
+Let's say that we are interested in observations from 2008 to 2018 for men aged 15 to 54 years and women aged 15  to 49 years who live in the Southern areas. (In 2017, areas to the North of the surveillance area were added to the standard release datasets.) You supply these parameters to the `SetArgs` class like so:
 
 
 
@@ -37,32 +37,107 @@ demo_args = SetArgs(demo_path,
     drop_tasp = True)
 ```
 
-Once you have set the arguments, you supply the instance (`demo_args`) as an argument to the `SetData` class. The class returns an instance attribute (`hiv_data`) of the HIV data subset by age, sex, and area. It also returns an instance attribute of the repeat testers dataset (called `repeat_testers_data`). Repeat-testers are participants that have a first HIV-negative test result followed by a second valid HIV test result. This dataset is used to estimate the HIV incidence rates. The `repeat_testers_data` is derived from the  `hiv_data` attribute, so the age, sex, and area settings are inherited. 
-
+You can access the attributes of the instance by doing so:
 
 
 ```python
-dat = SetData(demo)
-# print out the hiv dataset
-dat.hiv_data[0:5]
-# print out the repeat tester dataset
-# dat.repeat_tester_data
+demo_args.age
 ```
 
 
 
 
-    array([[795, 17843.0, Timestamp('2015-11-16 00:00:00'), 'Positive', 1,
-            31, NaT, Timestamp('2015-11-16 00:00:00'), 2015, 1984],
-           [795, 17843.0, Timestamp('2017-09-16 00:00:00'), 'Positive', 1,
-            33, NaT, Timestamp('2017-09-16 00:00:00'), 2017, 1984],
-           [800, 17843.0, Timestamp('2016-11-16 00:00:00'), 'Negative', 1,
-            23, Timestamp('2016-11-16 00:00:00'), NaT, 2016, 1993],
-           [1356, 6496.0, Timestamp('2005-05-11 00:00:00'), 'Negative', 0,
-            21, Timestamp('2005-05-11 00:00:00'), NaT, 2005, 1984],
-           [1356, nan, Timestamp('2011-05-04 00:00:00'), 'Positive', 0, 27,
-            NaT, Timestamp('2011-05-04 00:00:00'), 2011, 1984]], dtype=object)
+    {'Fem': [15, 49], 'Mal': [15, 54]}
 
+
+
+
+```python
+demo_args.years
+```
+
+
+
+
+    [2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018]
+
+
+
+The `SetArgs` will also create an age category which is a list of values. The defult is to take age categories of length 5 years from the min to max range of age.  
+
+
+```python
+demo_args.agecat
+```
+
+
+
+
+    array([15, 20, 25, 30, 35, 40, 45, 50, 55])
+
+
+
+You can also update some the instance attributes by using the corresponding `update_*` methods. For example:
+
+
+```python
+demo_args.update_age({'Fem':[15, 40], 'Mal':[15, 45]})
+```
+
+
+
+
+    {'Fem': [15, 40], 'Mal': [15, 45]}
+
+
+
+
+```python
+demo_args.update_years([y for y in range(2010, 2017)])
+```
+
+
+
+
+    [2010, 2011, 2012, 2013, 2014, 2015, 2016]
+
+
+
+If you update the length of the age categories (`ageby`), the `SetArgs` class will automatically update the instance attribute `age_cat` to reflect this change. 
+
+
+```python
+demo_args.update_ageby(10)
+demo_args.agecat
+```
+
+
+
+
+    array([15, 25, 35, 45])
+
+
+
+## SetData class
+
+The `SetData` will subset and return three three datasets according to the values you passed to the `SetArgs` instance. The first is an instance attribute (`hiv_data`) of the HIV data subset by age, sex, and area. the second is an instance attribute of the repeat testers dataset (called `repeat_testers_data`). The `repeat_testers_data` is derived from the  `hiv_data` attribute, so the age, sex, and area settings are inherited. Repeat-testers are participants that have a first HIV-negative test result followed by a second valid HIV test result. This dataset is used to estimate the HIV incidence rates. 
+
+
+```python
+from tabulate import tabulate
+dat = SetData(demo_args)
+# print out the hiv dataset
+print(tabulate(dat.hiv_data.head(), tablefmt = 'github'))
+# print out the repeat tester dataset
+# dat.repeat_tester_data
+```
+
+    |---|------|-------|---------------------|----------|---|----|---------------------|---------------------|------|------|
+    | 1 |  795 | 17843 | 2015-11-16 00:00:00 | Positive | 1 | 31 | NaT                 | 2015-11-16 00:00:00 | 2015 | 1984 |
+    | 2 |  800 | 17843 | 2016-11-16 00:00:00 | Negative | 1 | 23 | 2016-11-16 00:00:00 | NaT                 | 2016 | 1993 |
+    | 3 | 1356 |   nan | 2011-05-04 00:00:00 | Positive | 0 | 27 | NaT                 | 2011-05-04 00:00:00 | 2011 | 1984 |
+    | 4 | 1436 | 15588 | 2013-06-01 00:00:00 | Negative | 0 | 15 | 2013-06-01 00:00:00 | NaT                 | 2013 | 1998 |
+    | 5 | 1436 | 15588 | 2016-06-22 00:00:00 | Negative | 0 | 18 | 2016-06-22 00:00:00 | NaT                 | 2016 | 1998 |
 
 
 
@@ -79,7 +154,7 @@ dat.hiv_data.Age.agg([min, max])
 
 
 
-The `SetData` class also returns an instance attribute of the Surveillance dataset (called `epi_data`), which is also subset by the age, sex, and area arguments. 
+The third is an instance attribute of the Surveillance dataset (called `epi_data`), which is also subset by the age, sex, and area arguments. 
 
 
 ```python
