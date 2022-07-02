@@ -4,20 +4,19 @@ The `DataProc` class works with the `SetArgs` class to read in the standard AHRI
 
 The `SetArgs` class has lots of functionality, which I describe in the next vignettes, but for now I describe the methods relevant to the `DataProc` class. 
 
+### Demo datasets
 For this vignette, I will use the demo datasets that ship with this module. The demo datasets are in the `data` folder of the installed package. You can find this path and the names like so:
 
 
 ```python
-import os
 import pkg_resources
+from tabulate import tabulate
 import ahri
-demo_root = pkg_resources.get_distribution("ahri").module_path
-# show the paths and file names
+demo_root = pkg_resources.resource_filename('ahri', 'data/')
 print(demo_root)
-demo_path = os.path.join(demo_root, "ahri/data")
 ```
 
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src
+    /home/alain/miniconda3/envs/ahri_dev/lib/python3.8/site-packages/ahri/data/
 
 
 Given this root path, I create a new instance from the `SetArgs` class. I also update the datafile names using the `path_*` methods from the `DataProc` class. This update has to be done because the demo datasets have different names from the standard AHRI datasets. I use the `show_dta_paths` to print out the root path and file names (useful for debugging). 
@@ -36,11 +35,11 @@ demo_args.path_epi_dta("SurveillanceEpisodes_Sample.dta")
 demo_args.show_dta_paths()
 ```
 
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD05-99_ACDIS_HIV_Sample.dta
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/SurveillanceEpisodes_Sample.dta
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD01-03_ACDIS_BS_Sample.dta
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD04-99 ACDIS MGH ALL.dta
-    /home/alain/Seafile/Programs/Python/library/ahri_dev/src/ahri/data/RD03-99 ACDIS WGH ALL.dta
+    /home/alain/miniconda3/envs/ahri_dev/lib/python3.8/site-packages/ahri/data/RD05-99_ACDIS_HIV_Sample.dta
+    /home/alain/miniconda3/envs/ahri_dev/lib/python3.8/site-packages/ahri/data/SurveillanceEpisodes_Sample.dta
+    /home/alain/miniconda3/envs/ahri_dev/lib/python3.8/site-packages/ahri/data/RD01-03_ACDIS_BS_Sample.dta
+    /home/alain/miniconda3/envs/ahri_dev/lib/python3.8/site-packages/ahri/data/RD04-99 ACDIS MGH ALL.dta
+    /home/alain/miniconda3/envs/ahri_dev/lib/python3.8/site-packages/ahri/data/RD03-99 ACDIS WGH ALL.dta
 
 
 We are now ready to read the .dta files and write them to .pkl format using the `proc_*` methods from the `DataProc` class. 
@@ -70,7 +69,17 @@ The `hiv_dta` method reads in the `RD05-99 ACDIS HIV All.dta` dataset, writes it
 
 ```python
 hdat = demo.proc_hiv_dta(write_pkl = False)
+print(tabulate(hdat.head(), headers = 'keys', tablefmt = 'github'))
 ```
+
+    |    |   IIntID |   BSIntID | VisitDate           | HIVResult   |   Female |   Age | HIVNegative         | HIVPositive         |   Year |
+    |----|----------|-----------|---------------------|-------------|----------|-------|---------------------|---------------------|--------|
+    |  0 |      740 |      9305 | 2007-05-20 00:00:00 | Negative    |        1 |    72 | 2007-05-20 00:00:00 | NaT                 |   2007 |
+    |  4 |      740 |      9305 | 2017-10-01 00:00:00 | Negative    |        1 |    82 | 2017-10-01 00:00:00 | NaT                 |   2017 |
+    | 21 |      795 |       616 | 2003-12-04 00:00:00 | Negative    |        1 |    19 | 2003-12-04 00:00:00 | NaT                 |   2003 |
+    |  8 |      795 |       616 | 2006-08-17 00:00:00 | Negative    |        1 |    22 | 2006-08-17 00:00:00 | NaT                 |   2006 |
+    | 13 |      795 |       616 | 2011-08-20 00:00:00 | Positive    |        1 |    27 | NaT                 | 2011-08-20 00:00:00 |   2011 |
+
 
 ### The DataProc.proc_epi_dta method
 The `epi_dta` reads the large `SurveillanceEpisodes.dta` dataset. This dataset is large, approx. ~6 million rows and takes around 34 seconds to read on my system.  
@@ -88,15 +97,35 @@ in adding the employment variables, then do:
 
 ```python
 epi_data = demo.proc_epi_dta(addvars=["CurrentEmployment", "EmploymentType"], write_pkl = False)
+print(tabulate(epi_data.head(), headers = 'keys', tablefmt = 'github'))
 ```
+
+    |    |   IIntID |   BSIntID |   Female | ObservationStart    | ObservationEnd      |   Year |   Age | DoB                 |   CurrentEmployment | EmploymentType   |
+    |----|----------|-----------|----------|---------------------|---------------------|--------|-------|---------------------|---------------------|------------------|
+    |  0 |      740 |      9305 |        1 | 2000-01-01 00:00:00 | 2000-02-01 00:00:00 |   2000 |    64 | 1935-02-02 00:00:00 |                 nan | nan              |
+    |  1 |      740 |      9305 |        1 | 2000-02-02 00:00:00 | 2000-02-20 00:00:00 |   2000 |    65 | 1935-02-02 00:00:00 |                 nan | nan              |
+    |  2 |      740 |      9305 |        1 | 2000-02-21 00:00:00 | 2000-12-31 00:00:00 |   2000 |    65 | 1935-02-02 00:00:00 |                   3 | Employed         |
+    |  3 |      740 |      9305 |        1 | 2001-01-01 00:00:00 | 2001-02-01 00:00:00 |   2001 |    65 | 1935-02-02 00:00:00 |                   3 | Employed         |
+    |  4 |      740 |      9305 |        1 | 2001-02-02 00:00:00 | 2001-12-31 00:00:00 |   2001 |    66 | 1935-02-02 00:00:00 |                   3 | Employed         |
+
 
 ### The DataProc.bst_dta method
 We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the `bst_dta` method.  The method returns a dataframe of the Bounded Structure ID (BSIntID) and area of the BSIntID. 
 
 
 ```python
-pdat = demo.proc_bst_dta()
+bst_dat = demo.proc_bst_dta()
+print(tabulate(bst_dat.head(), headers = 'keys', tablefmt = 'github'))
 ```
+
+    |    |   BSIntID | PIPSA          | IsUrbanOrRural   |
+    |----|-----------|----------------|------------------|
+    |  0 |       616 | Northern PIPSA | Rural            |
+    |  1 |      3455 | Southern PIPSA | Peri-Urban       |
+    |  2 |      6496 | Southern PIPSA | Rural            |
+    |  3 |      9305 | Southern PIPSA | Peri-Urban       |
+    |  4 |     15588 | Southern PIPSA | Peri-Urban       |
+
 
 
 ```python
@@ -109,6 +138,6 @@ f"This vignette was compiled with ahri version {vs}"
 
 
 
-    'This vignette was compiled with ahri version 0.0.3'
+    'This vignette was compiled with ahri version 0.1.0'
 
 

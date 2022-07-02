@@ -33,6 +33,9 @@ mid_inc = inc_fem_16_49.inc_midpoint()
 rand_inc = inc_fem_16_49.inc_randpoint()
 ```
 
+    Loading AHRI module
+
+
 
 ```python
 print(tabulate(mid_inc, headers = 'keys', tablefmt = 'github'))
@@ -116,6 +119,6 @@ f"This vignette was compiled with ahri version {vs}"
 
 
 
-    'This vignette was compiled with ahri version 0.0.3'
+    'This vignette was compiled with ahri version 0.1.0'
 
 

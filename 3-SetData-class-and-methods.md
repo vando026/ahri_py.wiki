@@ -2,28 +2,16 @@
 
 The `SetArgs` class is at the heart of the `ahri` library. This is where you set the path to your datasets, as well as supply parameters that will standardize your data transformations and tailor the specific HIV incidence rates that you need.
 
-For this vignette we will load the demo datasets that ship with this library. In the previous vignette, we saw how to use the `root` argument and then the `path_*` methods to set the paths to these datasets. I repeat this code for completeness. 
-
-
 
 ```python
 # Create an instance to read the demo files
-import os
-import pkg_resources
 from tabulate import tabulate
 from ahri.args import SetArgs
 from ahri.dataproc import DataProc, SetData
-demo_path = pkg_resources.get_distribution("ahri").module_path
-demo_path = os.path.join(demo_path, "ahri/data")
-demo = SetArgs(demo_path)
-demo.path_hiv_dta("RD05-99_ACDIS_HIV_Sample.dta")
-demo.path_bst_dta("RD01-03_ACDIS_BS_Sample.dta")
-demo.path_epi_dta("SurveillanceEpisodes_Sample.dta")
-print("")
+root2020 = "/home/alain/Seafile/AHRI_Data/2020/"
 ```
 
     Loading AHRI module
-    
 
 
 Let's say that we are interested in observations from 2008 to 2018 for men aged 15 to 54 years and women aged 15  to 49 years who live in the Southern areas. (In 2017, areas to the North of the surveillance area were added to the standard release datasets.) You supply these parameters to the `SetArgs` class like so:
@@ -32,7 +20,7 @@ Let's say that we are interested in observations from 2008 to 2018 for men aged 
 
 
 ```python
-demo_args = SetArgs(demo_path, 
+demo_args = SetArgs(root2020, 
     years = [y for y in range(2008, 2019)], 
     age = {"Fem": [15, 49], "Mal": [15, 54]},
     drop_tasp = True)
@@ -136,13 +124,13 @@ We can access the `hiv_data` instance attribute of the HIV data which is subset 
 print(tabulate(dat.hiv_data.head(), headers = 'keys', tablefmt = 'github'))
 ```
 
-    |    |   IIntID |   BSIntID | VisitDate           | HIVResult   |   Female |   Age | HIVNegative         | HIVPositive         |   Year |   BirthYear |
-    |----|----------|-----------|---------------------|-------------|----------|-------|---------------------|---------------------|--------|-------------|
-    |  1 |      795 |     17843 | 2015-11-16 00:00:00 | Positive    |        1 |    31 | NaT                 | 2015-11-16 00:00:00 |   2015 |        1984 |
-    |  2 |      800 |     17843 | 2016-11-16 00:00:00 | Negative    |        1 |    23 | 2016-11-16 00:00:00 | NaT                 |   2016 |        1993 |
-    |  3 |     1356 |       nan | 2011-05-04 00:00:00 | Positive    |        0 |    27 | NaT                 | 2011-05-04 00:00:00 |   2011 |        1984 |
-    |  4 |     1436 |     15588 | 2013-06-01 00:00:00 | Negative    |        0 |    15 | 2013-06-01 00:00:00 | NaT                 |   2013 |        1998 |
-    |  5 |     1436 |     15588 | 2016-06-22 00:00:00 | Negative    |        0 |    18 | 2016-06-22 00:00:00 | NaT                 |   2016 |        1998 |
+    |    |   IIntID |   BSIntID | VisitDate           | HIVResult   |   Female |   Age | HIVNegative   | HIVPositive         |   Year |   BirthYear |
+    |----|----------|-----------|---------------------|-------------|----------|-------|---------------|---------------------|--------|-------------|
+    |  0 |       23 |       nan | 2010-08-12 00:00:00 | Positive    |        0 |    38 | NaT           | 2010-08-12 00:00:00 |   2010 |        1972 |
+    |  1 |       25 |      2830 | 2010-05-17 00:00:00 | Positive    |        0 |    30 | NaT           | 2010-05-17 00:00:00 |   2010 |        1980 |
+    |  2 |       25 |      2830 | 2013-02-19 00:00:00 | Positive    |        0 |    33 | NaT           | 2013-02-19 00:00:00 |   2013 |        1980 |
+    |  3 |       25 |      2830 | 2014-02-20 00:00:00 | Positive    |        0 |    34 | NaT           | 2014-02-20 00:00:00 |   2014 |        1980 |
+    |  4 |       25 |      2830 | 2015-02-17 00:00:00 | Positive    |        0 |    35 | NaT           | 2015-02-17 00:00:00 |   2015 |        1980 |
 
 
 The `repeat_testers_data` is derived from the  `hiv_data` attribute, so the age, sex, and area settings are inherited.
@@ -154,7 +142,11 @@ print(tabulate(dat.repeat_tester_data.head(), headers = 'keys', tablefmt = 'gith
 
     |    |   IIntID |   Female | obs_start           | late_neg            | early_pos   |   sero_event |   BirthYear |   Age |
     |----|----------|----------|---------------------|---------------------|-------------|--------------|-------------|-------|
-    |  0 |     1436 |        0 | 2013-06-01 00:00:00 | 2016-06-22 00:00:00 | NaT         |            0 |        1997 |    19 |
+    |  0 |       29 |        0 | 2011-06-02 00:00:00 | 2013-03-22 00:00:00 | NaT         |            0 |        1993 |    20 |
+    |  1 |       30 |        0 | 2010-05-17 00:00:00 | 2011-05-21 00:00:00 | NaT         |            0 |        1985 |    26 |
+    |  2 |       34 |        1 | 2011-07-28 00:00:00 | 2016-08-04 00:00:00 | NaT         |            0 |        1976 |    40 |
+    |  3 |       36 |        0 | 2011-05-21 00:00:00 | 2013-03-23 00:00:00 | NaT         |            0 |        1993 |    20 |
+    |  4 |       45 |        0 | 2010-09-11 00:00:00 | 2011-09-06 00:00:00 | NaT         |            0 |        1978 |    33 |
 
 
 `epi_data` gives the instance attribute of the Surveillance data subset by the age, sex, and area arguments. 
@@ -166,11 +158,47 @@ print(tabulate(dat.epi_data.head(), headers = 'keys', tablefmt = 'github'))
 
     |    |   IIntID |   BSIntID |   Female | ObservationStart    | ObservationEnd      |   Year |   Age | DoB                 |   BirthYear |
     |----|----------|-----------|----------|---------------------|---------------------|--------|-------|---------------------|-------------|
-    | 18 |      795 |     17843 |        1 | 2014-04-12 00:00:00 | 2014-05-24 00:00:00 |   2014 |    29 | 1984-05-25 00:00:00 |        1984 |
-    | 19 |      795 |     17843 |        1 | 2014-05-25 00:00:00 | 2014-10-07 00:00:00 |   2014 |    30 | 1984-05-25 00:00:00 |        1984 |
-    | 20 |      795 |     17843 |        1 | 2014-10-08 00:00:00 | 2014-12-31 00:00:00 |   2014 |    30 | 1984-05-25 00:00:00 |        1984 |
-    | 21 |      795 |     17843 |        1 | 2015-01-01 00:00:00 | 2015-05-24 00:00:00 |   2015 |    30 | 1984-05-25 00:00:00 |        1984 |
-    | 22 |      795 |     17843 |        1 | 2015-05-25 00:00:00 | 2015-08-04 00:00:00 |   2015 |    31 | 1984-05-25 00:00:00 |        1984 |
+    |  0 |       15 |      8507 |        0 | 2012-06-30 00:00:00 | 2012-08-04 00:00:00 |   2012 |    34 | 1977-08-05 00:00:00 |        1977 |
+    |  1 |       15 |      8507 |        0 | 2012-08-05 00:00:00 | 2012-12-31 00:00:00 |   2012 |    35 | 1977-08-05 00:00:00 |        1977 |
+    |  2 |       15 |      8507 |        0 | 2013-01-01 00:00:00 | 2013-02-28 00:00:00 |   2013 |    35 | 1977-08-05 00:00:00 |        1977 |
+    |  3 |       15 |      8507 |        0 | 2013-03-01 00:00:00 | 2013-08-04 00:00:00 |   2013 |    35 | 1977-08-05 00:00:00 |        1977 |
+    |  4 |       15 |      8507 |        0 | 2013-08-05 00:00:00 | 2013-12-31 00:00:00 |   2013 |    36 | 1977-08-05 00:00:00 |        1977 |
+
+
+## DataMethods class
+
+The `SetData` class inherits from the `DataMethods` class, which makes several methods available for data transformations. For example, the  `get_repeat_testers` method which transforms the HIV dataset into the repeat-testers dataset.
+
+
+```python
+rt_data = dat.get_repeat_testers(dat.hiv_data)
+print(tabulate(rt_data.head(), headers = 'keys', tablefmt = 'github'))
+```
+
+    |    |   IIntID |   Female | obs_start           | late_neg            | early_pos   |   sero_event |
+    |----|----------|----------|---------------------|---------------------|-------------|--------------|
+    |  4 |       29 |        0 | 2011-06-02 00:00:00 | 2013-03-22 00:00:00 | NaT         |            0 |
+    |  5 |       30 |        0 | 2010-05-17 00:00:00 | 2011-05-21 00:00:00 | NaT         |            0 |
+    |  7 |       34 |        1 | 2011-07-28 00:00:00 | 2016-08-04 00:00:00 | NaT         |            0 |
+    |  8 |       36 |        0 | 2011-05-21 00:00:00 | 2013-03-23 00:00:00 | NaT         |            0 |
+    | 11 |       45 |        0 | 2010-09-11 00:00:00 | 2011-09-06 00:00:00 | NaT         |            0 |
+
+
+Another method is `get_pop_n` which gets the number of individuals by age and sex in the  total population. This method is used to calculate the age adjusted HIV incidence rates. 
+
+
+```python
+popn = dat.get_pop_n()
+print(tabulate(popn.head(), headers = 'keys', tablefmt = 'github'))
+```
+
+    |    |   Year | AgeCat   |     N |
+    |----|--------|----------|-------|
+    |  0 |   2010 | [15, 25) | 26055 |
+    |  1 |   2010 | [25, 35) | 16438 |
+    |  2 |   2010 | [35, 45) |  7277 |
+    |  3 |   2011 | [15, 25) | 25734 |
+    |  4 |   2011 | [25, 35) | 16946 |
 
 
 
@@ -184,6 +212,6 @@ f"This vignette was compiled with ahri version {vs}"
 
 
 
-    'This vignette was compiled with ahri version 0.0.3'
+    'This vignette was compiled with ahri version 0.1.0'
 
 
