@@ -4,15 +4,11 @@ The `SetArgs` class is at the heart of the `ahri` library. This is where you set
 
 
 ```python
-# Create an instance to read the demo files
 from tabulate import tabulate
 from ahri.args import SetArgs
 from ahri.dataproc import DataProc, SetData
 root2020 = "/home/alain/Seafile/AHRI_Data/2020/"
 ```
-
-    Loading AHRI module
-
 
 Let's say that we are interested in observations from 2008 to 2018 for men aged 15 to 54 years and women aged 15  to 49 years who live in the Southern areas. (In 2017, areas to the North of the surveillance area were added to the standard release datasets.) You supply these parameters to the `SetArgs` class like so:
 
