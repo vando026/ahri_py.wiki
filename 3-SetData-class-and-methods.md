@@ -10,6 +10,7 @@ For this vignette we will load the demo datasets that ship with this library. In
 # Create an instance to read the demo files
 import os
 import pkg_resources
+from tabulate import tabulate
 from ahri.args import SetArgs
 from ahri.dataproc import DataProc, SetData
 demo_path = pkg_resources.get_distribution("ahri").module_path
@@ -120,47 +121,58 @@ demo_args.agecat
 
 ## SetData class
 
-The `SetData` will subset and return three three datasets according to the values you passed to the `SetArgs` instance. The first is an instance attribute (`hiv_data`) of the HIV data subset by age, sex, and area. the second is an instance attribute of the repeat testers dataset (called `repeat_testers_data`). The `repeat_testers_data` is derived from the  `hiv_data` attribute, so the age, sex, and area settings are inherited. Repeat-testers are participants that have a first HIV-negative test result followed by a second valid HIV test result. This dataset is used to estimate the HIV incidence rates. 
+The `SetData` class handles the subsetting of the HIV and Surviellance datasets and also creates a repeat-testers dataset, which is used to estimate the HIV incidence rates. Repeat-testers are participants that have a first HIV-negative test result followed by a second valid HIV test result. You can instantiate the class by passing it a `SetArgs` instance.
+
 
 
 ```python
-from tabulate import tabulate
 dat = SetData(demo_args)
+```
+
+We can access the `hiv_data` instance attribute of the HIV data which is subset by age, sex, and area.  
+
+
+```python
 # print out the hiv dataset
-print(tabulate(dat.hiv_data.head(), tablefmt = 'github'))
+tabulate(dat.hiv_data.head(), tablefmt = 'github')
+```
+
+
+
+
+    '|---|------|-------|---------------------|----------|---|----|---------------------|---------------------|------|------|\n| 1 |  795 | 17843 | 2015-11-16 00:00:00 | Positive | 1 | 31 | NaT                 | 2015-11-16 00:00:00 | 2015 | 1984 |\n| 2 |  800 | 17843 | 2016-11-16 00:00:00 | Negative | 1 | 23 | 2016-11-16 00:00:00 | NaT                 | 2016 | 1993 |\n| 3 | 1356 |   nan | 2011-05-04 00:00:00 | Positive | 0 | 27 | NaT                 | 2011-05-04 00:00:00 | 2011 | 1984 |\n| 4 | 1436 | 15588 | 2013-06-01 00:00:00 | Negative | 0 | 15 | 2013-06-01 00:00:00 | NaT                 | 2013 | 1998 |\n| 5 | 1436 | 15588 | 2016-06-22 00:00:00 | Negative | 0 | 18 | 2016-06-22 00:00:00 | NaT                 | 2016 | 1998 |'
+
+
+
+The `repeat_testers_data` is derived from the  `hiv_data` attribute, so the age, sex, and area settings are inherited.
+
+
+```python
 # print out the repeat tester dataset
-# dat.repeat_tester_data
-```
-
-    |---|------|-------|---------------------|----------|---|----|---------------------|---------------------|------|------|
-    | 1 |  795 | 17843 | 2015-11-16 00:00:00 | Positive | 1 | 31 | NaT                 | 2015-11-16 00:00:00 | 2015 | 1984 |
-    | 2 |  800 | 17843 | 2016-11-16 00:00:00 | Negative | 1 | 23 | 2016-11-16 00:00:00 | NaT                 | 2016 | 1993 |
-    | 3 | 1356 |   nan | 2011-05-04 00:00:00 | Positive | 0 | 27 | NaT                 | 2011-05-04 00:00:00 | 2011 | 1984 |
-    | 4 | 1436 | 15588 | 2013-06-01 00:00:00 | Negative | 0 | 15 | 2013-06-01 00:00:00 | NaT                 | 2013 | 1998 |
-    | 5 | 1436 | 15588 | 2016-06-22 00:00:00 | Negative | 0 | 18 | 2016-06-22 00:00:00 | NaT                 | 2016 | 1998 |
-
-
-
-```python
-dat.hiv_data.Age.agg([min, max])
+tabulate(dat.repeat_tester_data.head(), tablefmt = 'github')
 ```
 
 
 
 
-    min    15
-    max    33
-    Name: Age, dtype: int64
+    '|---|------|---|---------------------|---------------------|-----|---|------|----|\n| 0 | 1436 | 0 | 2013-06-01 00:00:00 | 2016-06-22 00:00:00 | NaT | 0 | 1997 | 19 |'
 
 
 
-The third is an instance attribute of the Surveillance dataset (called `epi_data`), which is also subset by the age, sex, and area arguments. 
+`epi_data` gives the instance attribute of the Surveillance data subset by the age, sex, and area arguments. 
 
 
 ```python
 # print out the hiv dataset
-# dat.epi_data
+tabulate(dat.epi_data.head(), tablefmt = 'github')
 ```
+
+
+
+
+    '|----|-----|-------|---|---------------------|---------------------|------|----|---------------------|------|\n| 18 | 795 | 17843 | 1 | 2014-04-12 00:00:00 | 2014-05-24 00:00:00 | 2014 | 29 | 1984-05-25 00:00:00 | 1984 |\n| 19 | 795 | 17843 | 1 | 2014-05-25 00:00:00 | 2014-10-07 00:00:00 | 2014 | 30 | 1984-05-25 00:00:00 | 1984 |\n| 20 | 795 | 17843 | 1 | 2014-10-08 00:00:00 | 2014-12-31 00:00:00 | 2014 | 30 | 1984-05-25 00:00:00 | 1984 |\n| 21 | 795 | 17843 | 1 | 2015-01-01 00:00:00 | 2015-05-24 00:00:00 | 2015 | 30 | 1984-05-25 00:00:00 | 1984 |\n| 22 | 795 | 17843 | 1 | 2015-05-25 00:00:00 | 2015-08-04 00:00:00 | 2015 | 31 | 1984-05-25 00:00:00 | 1984 |'
+
+
 
 
 ```python
