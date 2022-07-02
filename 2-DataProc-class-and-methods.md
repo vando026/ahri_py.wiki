@@ -64,7 +64,7 @@ The `proc_*` methods need  only to be run once for conversion to .pkl files. Bel
 
 
 ###  The DataProc.proc_hiv_dta method
-The `hiv_dta` method reads in the `RD05-99 ACDIS HIV All.dta` dataset, writes it to a .pkl file, and prints this path when done if `SetArgs.verbose` is True. If you don't want to write the .pkl file and want to just load it to memory instead, you can do:
+The `proc_hiv_dta` method reads in the `RD05-99 ACDIS HIV All.dta` dataset, writes it to a .pkl file, and prints this path when done if `SetArgs.verbose` is True. If you don't want to write the .pkl file and want to just load it to memory instead, you can do:
 
 
 ```python
@@ -82,7 +82,7 @@ print(tabulate(hdat.head(), headers = 'keys', tablefmt = 'github'))
 
 
 ### The DataProc.proc_epi_dta method
-The `epi_dta` reads the large `SurveillanceEpisodes.dta` dataset. This dataset is large, approx. ~6 million rows and takes around 34 seconds to read on my system.  
+The `proc_epi_dta` reads the large `SurveillanceEpisodes.dta` dataset. This dataset is large, approx. ~6 million rows and takes around 34 seconds to read on my system.  
 
 
 ```python
@@ -110,7 +110,7 @@ print(tabulate(epi_data.head(), headers = 'keys', tablefmt = 'github'))
 
 
 ### The DataProc.bst_dta method
-We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the `bst_dta` method.  The method returns a dataframe of the Bounded Structure ID (BSIntID) and area of the BSIntID. 
+We can read and load the `RD01-03 ACDIS BoundedStructures.dta` dataset using the `proc_bst_dta` method.  The method returns a dataframe of the Bounded Structure ID (BSIntID) and area of the BSIntID. 
 
 
 ```python
